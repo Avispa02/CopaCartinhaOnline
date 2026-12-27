@@ -1,0 +1,823 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style>
+<title>Cartinha</title>
+<meta name="claude:search" content="Juego de cartas de fútbol 1 contra 1 para jugar en la computadora. Cada equipo tiene seis cartas de jugadores con tiro, regate y defensa, se tiran dos dados y gana quien mete más goles en diez turnos. Tablero tipo marcador con equipos, colores y cartas personalizables. Se parece a un juego de mesa con dados y a un álbum de figuritas.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#15122b;--panel:#201c3d;--panel2:#2a2550;--line:#3d3770;--ink:#eceaf7;--mute:#a9a5cc;--accent:#ffd23f;--good:#5fd08a;--bad:#ff7a7a;
+--purple:#38306a;--slot:#9b98b6;--plum:#2f2870;--gray:#a9a9a9;--dark:#2e2e2e;--hand:#aaaaaa;
+--s1a:#2a1a8a;--s2a:#000000;--s1b:#8b1a1a;--s2b:#ffffff;
+--disp:"Unbounded","Arial Black",system-ui,sans-serif;--head:"Archivo Black","Arial Black",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;padding-block:16px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+header.top2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:16px}
+h1{font-family:var(--disp);font-weight:800;font-size:1.5rem;letter-spacing:.04em;margin:0;text-wrap:balance}
+h1 small{font-family:var(--body);font-weight:500;font-size:.8rem;color:var(--mute);letter-spacing:0;margin-left:10px}
+nav.tabs{display:flex;gap:4px;background:var(--panel);padding:4px;border-radius:10px}
+nav.tabs button{font:inherit;font-weight:600;color:var(--mute);background:none;border:0;padding:8px 14px;border-radius:7px;cursor:pointer}
+nav.tabs button[aria-selected=true]{background:var(--accent);color:#1b1640}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[data-pane]{display:none}[data-pane].on{display:block}
+
+/* ===== tablero ===== */
+.board{container-type:inline-size;position:relative;width:100%;aspect-ratio:987/554;background:var(--dark);overflow:hidden;font-family:var(--disp);font-weight:800;border-radius:6px;user-select:none}
+.board .top{position:absolute;inset:0 0 auto 0;height:15.2%;display:grid;grid-template-columns:24.8fr 25fr 1.5fr 22fr 1.5fr 25fr}
+.board .c{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.turno{background:var(--gray);color:var(--plum);font-size:4.3cqw}
+.tcode{background:var(--dark);color:#bdbdbd;font-size:5.8cqw;position:relative}
+.tcode.att{color:#fff}
+.tcode.att::after{content:"";position:absolute;left:18%;right:18%;bottom:7%;height:.55cqw;background:var(--accent);border-radius:2px}
+.score{background:var(--gray);color:var(--plum);font-size:5.4cqw;font-variant-numeric:tabular-nums}
+.stripe.a{background:linear-gradient(var(--s1a) 48%,var(--s2a) 48%)}
+.stripe.b{background:linear-gradient(var(--s1b) 48%,var(--s2b) 48%)}
+.banner{position:absolute;top:15.2%;left:0;right:0;height:2.9%;background:var(--gray);color:#222;font-size:1.9cqw;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.field{position:absolute;top:18.1%;left:0;right:0;height:45.5%;background:var(--purple)}
+.hands{position:absolute;top:63.6%;left:0;right:0;bottom:0;background:var(--dark)}
+.hands .side{position:absolute;top:0;bottom:0;width:1.3%}
+.hands .side.a{left:0;background:linear-gradient(var(--s1a) 50%,var(--s2a) 50%)}
+.hands .side.b{right:0;background:linear-gradient(var(--s1b) 50%,var(--s2b) 50%)}
+.hands .div{position:absolute;left:49.8%;width:.35%;top:8%;bottom:2.5%;background:#3a3092}
+.hands .lbl{position:absolute;top:.3%;line-height:1;font-size:1.9cqw;color:#a9a9a9;transform:translateX(-50%);white-space:nowrap}
+.slot{position:absolute;width:13.2%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--slot)}
+.field .slot{height:30.6%}
+.hands .slot{height:38%;background:var(--hand)}
+.slot .num{font-size:5cqw;color:var(--plum)}
+.slot[data-card]{cursor:zoom-in}
+.slot.pick{outline:.45cqw solid var(--accent);outline-offset:-.45cqw;cursor:pointer;animation:pulse 1.1s ease-in-out infinite}
+.slot.flash{animation:flash .9s ease-out}
+@keyframes pulse{50%{filter:brightness(1.18)}}
+@keyframes flash{0%{box-shadow:inset 0 0 0 .8cqw var(--good)}100%{box-shadow:inset 0 0 0 .8cqw transparent}}
+@media (prefers-reduced-motion:reduce){.slot.pick,.slot.flash{animation:none}}
+
+/* ===== carta ===== */
+.card{position:relative;container-type:inline-size;width:100%;aspect-ratio:848/475;overflow:hidden;font-family:var(--head);color:#fff;text-transform:uppercase;font-weight:400;
+background:linear-gradient(210deg,#2b2b2b 0 38%,var(--c2) 38% 54%,var(--c1) 54% 66%,#2b2b2b 66%)}
+.card .nm{position:absolute;left:0;right:0;top:5%;text-align:center;line-height:1.1;white-space:nowrap;color:#f6f5ff;-webkit-text-stroke:.7cqw #000;paint-order:stroke fill}
+.card .st{position:absolute;display:flex;gap:2.6cqw;align-items:baseline;font-size:8.6cqw;line-height:1}
+.card .st b{font-weight:400;color:transparent;-webkit-text-stroke:.35cqw #fff;paint-order:stroke fill}
+.card .st.a b{color:var(--c1);-webkit-text-stroke-color:#000}
+.card .gkst{position:absolute;left:0;right:0;top:30%;display:flex;flex-direction:column;align-items:center;line-height:1}
+.card .gkst b{font-weight:400;font-size:8.6cqw;color:transparent;-webkit-text-stroke:.35cqw #fff;paint-order:stroke fill}
+.card .gkst i{font-style:normal;font-size:19cqw;margin-top:1cqw;-webkit-text-stroke:.6cqw #000;paint-order:stroke fill}
+.card .pos{position:absolute;left:0;right:0;bottom:4.5%;text-align:center;font-size:6.6cqw;line-height:1}
+.card .logo{position:absolute;left:2.5%;bottom:4%;width:16.5%;aspect-ratio:1.18;background:#5a9bf2;border-radius:10%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--body);font-weight:700;font-size:2.7cqw;line-height:1.15;color:#fff;box-shadow:0 -1.6cqw 0 -.5cqw #f2c230,0 -3cqw 0 -1cqw #fff}
+.card .crest{position:absolute;right:3.6%;bottom:17%;width:7.8%;aspect-ratio:40/46;display:flex}
+.card .crest img,.card .crest svg{width:100%;height:100%;object-fit:contain}
+.card .crest .def{width:100%;height:100%;clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%);background:repeating-linear-gradient(90deg,var(--c1) 0 12.5%,var(--c2) 12.5% 25%)}
+.card .flag{position:absolute;right:2.6%;bottom:3.5%;width:9.5%;aspect-ratio:3/2;border-radius:.8cqw;overflow:hidden;background:rgba(255,255,255,.08)}
+.card .flag img,.card .flag svg{width:100%;height:100%;display:block;object-fit:cover}
+
+/* ===== paneles ===== */
+.grid{display:grid;gap:16px;margin-top:16px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.8fr)}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.panel h2{font-family:var(--disp);font-weight:600;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+#status{font-weight:700;font-size:1.1rem;min-height:2.6em;text-wrap:balance}
+#need{color:var(--mute);min-height:1.4em;font-size:.9rem}
+.dice-row{display:flex;align-items:center;gap:12px;margin:14px 0;min-height:60px}
+.die{width:56px;height:56px;background:#f4f2ff;border-radius:12px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:9px;box-shadow:0 3px 0 #b9b4e0}
+.die .pip{background:#2b2560;border-radius:50%;width:100%;aspect-ratio:1;align-self:center;justify-self:center}
+.die.empty{opacity:.35}
+#sum{font-family:var(--disp);font-weight:800;font-size:1.6rem;min-width:3ch;font-variant-numeric:tabular-nums}
+.btn{font:inherit;font-weight:700;border:0;border-radius:8px;padding:11px 18px;cursor:pointer;background:var(--accent);color:#1b1640}
+.btn.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:7px 12px;font-size:.85rem}
+.btn:hover{filter:brightness(1.08)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.setup{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;margin-bottom:12px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--mute);min-width:0}
+input[type=text],input[type=number],select,textarea{font:inherit;color:var(--ink);background:#15122b;border:1px solid var(--line);border-radius:7px;padding:8px 10px;width:100%;min-width:0}
+input[type=color]{width:100%;height:38px;padding:2px;background:#15122b;border:1px solid var(--line);border-radius:7px}
+textarea{min-height:120px;font-family:ui-monospace,Menlo,monospace;font-size:.78rem}
+#log{list-style:none;margin:0;padding:0;max-height:340px;overflow:auto;display:flex;flex-direction:column;gap:6px;font-size:.9rem}
+#log li{padding:7px 10px;border-radius:7px;background:var(--panel2)}
+#log li.goal{background:#1f4a35;color:#c9f5da;font-weight:600}
+#log li.sys{background:none;color:var(--mute);padding-left:0}
+#pv{max-width:340px}
+.hint{color:var(--mute);font-size:.85rem;margin:10px 0 0}
+.res{font-family:var(--disp);font-weight:800;font-size:1.2rem}
+
+/* ===== editor ===== */
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:800px){.ed{grid-template-columns:minmax(0,1fr)}}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fg .wide{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{font:inherit;font-size:.82rem;font-weight:600;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);color:#1b1640;border-color:var(--accent)}
+.rules{max-width:70ch}
+.rules h3{font-family:var(--disp);font-size:.85rem;font-weight:600;margin:20px 0 6px;color:var(--accent)}
+.rules p,.rules li{color:var(--ink)}
+.rules ul{padding-left:20px;margin:6px 0}
+.rules code{background:var(--panel2);border-radius:4px;padding:1px 6px}
+
+.slot.drop{outline:.5cqw dashed var(--accent);outline-offset:-.5cqw;background:#cfcbf0;animation:pulse 1s ease-in-out infinite}
+.slot.pick{touch-action:none;cursor:grab}
+.slot.dragging{opacity:.3}
+.slot.armed{outline-color:#fff}
+#ghost{position:fixed;z-index:99;pointer-events:none;transform:translate(-50%,-50%) rotate(-3deg);box-shadow:0 14px 30px rgba(0,0,0,.55);border-radius:4px;overflow:hidden}
+.dice-row.rolling .die{animation:tumble .32s linear infinite}
+.dice-row.rolling .die+div+.die,.dice-row.rolling #d2 .die{animation-direction:reverse}
+@keyframes tumble{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(-10px) rotate(14deg)}50%{transform:translateY(0) rotate(-6deg)}75%{transform:translateY(-6px) rotate(-14deg)}100%{transform:translateY(0) rotate(0)}}
+@media (prefers-reduced-motion:reduce){.dice-row.rolling .die,.slot.drop{animation:none}}
+.die{width:68px;height:68px;padding:11px}
+.dice-row{min-height:78px}
+#sum{font-size:2rem}
+[hidden]{display:none!important}
+.netbox{border:1px dashed var(--line);border-radius:8px;padding:10px;margin:12px 0}
+.roomcode{font-family:var(--disp);font-weight:800;font-size:2rem;letter-spacing:.3em;color:var(--accent);margin:8px 0 0}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+</style>
+
+</head><body>
+<div class="wrap">
+<header class="top2">
+  <h1>CARTINHA<small>fútbol de cartas y dados</small></h1>
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="play">Partido</button>
+    <button role="tab" aria-selected="false" data-tab="edit">Equipos y cartas</button>
+    <button role="tab" aria-selected="false" data-tab="rules">Reglas</button>
+  </nav>
+</header>
+
+<section data-pane="play" class="on">
+  <div class="board" id="board">
+    <div class="top">
+      <div class="c turno" id="turno">TURNO 1</div>
+      <div class="c tcode" id="codeA">TUB</div>
+      <div class="stripe a"></div>
+      <div class="c score" id="score">0 - 0</div>
+      <div class="stripe b"></div>
+      <div class="c tcode" id="codeB">UTO</div>
+    </div>
+    <div class="banner" id="comp"></div>
+    <div class="field" id="field"></div>
+    <div class="hands" id="hands">
+      <div class="side a"></div><div class="side b"></div><div class="div"></div>
+      <div class="lbl" id="lblA" style="left:25.5%"></div>
+      <div class="lbl" id="lblB" style="left:75.5%"></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <h2>Jugada</h2>
+      <label class="row" style="gap:6px;color:var(--mute);font-size:.82rem;margin-bottom:8px"><input type="checkbox" id="help"> Mostrar ayuda con los números</label>
+      <div id="status">Elegí cómo juega cada equipo y empezá el partido.</div>
+      <div id="need"></div>
+      <div class="dice-row"><div id="d1"></div><div id="d2"></div><div id="sum"></div></div>
+      <div class="row">
+        <button class="btn" id="rollBtn" hidden>Tirar los dados</button>
+        <button class="btn" id="nextBtn" hidden>Siguiente jugada</button>
+      </div>
+      <div id="netBox" class="netbox" hidden>
+        <div class="row">
+          <button class="btn ghost sm" id="mkRoom">Crear sala online</button>
+          <span class="row" id="joinRow" style="gap:6px"><input type="text" id="joinCode" maxlength="4" placeholder="CÓDIGO" autocomplete="off" style="width:96px;text-transform:uppercase"><button class="btn ghost sm" id="joinBtn">Unirme</button></span>
+          <button class="btn ghost sm" id="leaveRoom" hidden>Salir de la sala</button>
+        </div>
+        <div id="roomCode" class="roomcode" hidden></div>
+        <div id="netMsg" class="hint"></div>
+      </div>
+      <div id="setup">
+        <div class="setup">
+          <span id="mA">TUB</span><select id="modeA"><option value="H">Humano</option><option value="C">Computadora</option></select>
+          <span id="mB">UTO</span><select id="modeB"><option value="H">Humano</option><option value="C">Computadora</option></select>
+        </div>
+        <div class="row">
+          <button class="btn" id="startBtn">Empezar partido</button>
+        </div>
+      </div>
+      <div class="row" id="inGame" hidden style="margin-top:10px">
+        <button class="btn ghost sm" id="resetBtn">Reiniciar</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Relato</h2>
+      <ol id="log"></ol>
+    </div>
+    <div class="panel">
+      <h2>Carta</h2>
+      <div id="pv"></div>
+      <p class="hint">Tocá cualquier carta del tablero para verla grande. Para jugar, arrastrá la carta resaltada hasta el lugar que parpadea.</p>
+    </div>
+  </div>
+</section>
+
+<section data-pane="edit">
+  <div class="panel" style="margin-bottom:16px">
+    <h2>Torneo</h2>
+    <div class="fg">
+      <label class="f wide">Título del marcador<input type="text" id="e-comp" maxlength="60"></label>
+      <label class="f">Color del tablero<input type="color" id="e-purple"></label>
+    </div>
+  </div>
+  <div class="ed" style="margin-bottom:16px">
+    <div class="panel"><h2>Equipo 1</h2><div class="fg" id="tm0"></div></div>
+    <div class="panel"><h2>Equipo 2</h2><div class="fg" id="tm1"></div></div>
+  </div>
+  <div class="panel">
+    <h2>Cartas</h2>
+    <div class="row" style="margin-bottom:12px" id="teamPick"></div>
+    <div class="chips" id="chips"></div>
+    <div class="ed">
+      <div class="fg" id="cardForm"></div>
+      <div><div id="edPv" style="max-width:380px"></div>
+      <p class="hint">Menor número es mejor. Rango 2 a 12 (atajada de 3 a 12). El rol del arquero y del defensor es fijo: cada equipo lleva 1 arquero, 1 defensor y 4 jugadores de campo.</p></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <h2>Guardar y compartir</h2>
+    <p class="hint" style="margin-top:0">Los cambios se guardan solos en este navegador. Para pasarlos a otra compu, copiá el texto de abajo y pegalo allá con Importar.</p>
+    <textarea id="io" spellcheck="false" placeholder="Acá aparece el texto exportado"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="btn sm" id="expBtn">Exportar</button>
+      <button class="btn sm ghost" id="cpBtn">Copiar</button>
+      <button class="btn sm ghost" id="impBtn">Importar</button>
+      <button class="btn sm ghost" id="rstBtn">Restaurar ejemplo</button>
+      <span id="ioMsg" class="hint" style="margin:0"></span>
+    </div>
+  </div>
+</section>
+
+<section data-pane="rules">
+  <div class="panel rules">
+    <h2>Cómo se juega</h2>
+    <p>Dos equipos de 6 cartas: 1 arquero, 1 defensor y 4 jugadores de campo (mediocampistas o delanteros). Se juegan 10 turnos y en cada turno ataca primero el equipo 1 y después el 2. Gana quien mete más goles.</p>
+    <h3>Los dados</h3>
+    <p>Siempre se tiran dos dados y se suman (2 a 12). En las cartas, <b>cuanto más bajo el número, mejor</b>. Para que una acción salga bien, la suma tiene que ser igual o mayor que el número de la carta. Con 12 la acción de campo sale sola.</p>
+    <h3>Una jugada</h3>
+    <ul>
+      <li>El atacante elige un jugador de campo y tira por su <b>REG</b> (regate).</li>
+      <li>Si regatea, el defensor rival tira por su <b>DEF</b>. Si no llega al número, el atacante pasa.</li>
+      <li>Si pasa, tira por su <b>ATA</b> (tiro). Si llega, patea al arco.</li>
+      <li>El arquero rival tira por su <b>atajada</b>. Es gol si la suma es menor que su número. Con ese número exacto o uno más, ataja pero rebota y el delantero tiene otra chance de tiro.</li>
+    </ul>
+    <h3>Reglas especiales</h3>
+    <ul>
+      <li>Si el atacante no mete gol, va a la <b>lista de espera</b> y se pierde sus próximos 2 turnos. Si mete gol, puede volver a atacar en la jugada siguiente.</li>
+      <li>Un <b>12 al regatear</b> pasa al defensor sin que tire. Un <b>12 al tirar</b> es gol directo, sin arquero.</li>
+      <li>Un <b>12 defendiendo</b> dispara un contraataque que no cuenta como turno: el defensor regatea (REG) y tira (ATA) contra el arquero rival.</li>
+    </ul>
+    <h3>En esta versión</h3>
+    <ul>
+      <li>Los jugadores mueven las cartas a mano: el atacante arrastra su jugador a la cancha, el rival arrastra a su defensor o a su arquero cuando le toca, y el atacante que no mete gol se arrastra a la lista de espera. Los dados se tiran apretando el botón y el resultado se confirma con Continuar.</li>
+      <li>Si el defensor del contraataque falla el regate, la jugada termina. En los contraataques no hay defensor rival.</li>
+      <li>Si hay empate después de los 10 turnos, el partido termina empatado.</li>
+      <li>Los jugadores y números de ejemplo son inventados. Cargá los tuyos en <b>Equipos y cartas</b>.</li>
+    </ul>
+  </div>
+</section>
+</div>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const KEY='cartinha-v1';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,Number.isFinite(+n)?Math.round(+n):b));
+
+/* ---------- banderas ---------- */
+const F={
+ARG:'<rect width="30" height="20" fill="#74acdf"/><rect y="6.7" width="30" height="6.6" fill="#fff"/><circle cx="15" cy="10" r="1.7" fill="#f6b40e"/>',
+BRA:'<rect width="30" height="20" fill="#009c3b"/><path d="M15 2 27 10 15 18 3 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.2" fill="#002776"/>',
+URU:'<rect width="30" height="20" fill="#fff"/><g fill="#0038a8"><rect y="2.2" width="30" height="2.2"/><rect y="6.6" width="30" height="2.2"/><rect y="11" width="30" height="2.2"/><rect y="15.4" width="30" height="2.2"/></g><rect width="11" height="8.8" fill="#fff"/><circle cx="5.5" cy="4.4" r="2.6" fill="#fcd116"/>',
+FRA:'<rect width="10" height="20" fill="#0055a4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ef4135"/>',
+ESP:'<rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/>',
+ITA:'<rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/>',
+GER:'<rect width="30" height="7" fill="#000"/><rect y="7" width="30" height="6.5" fill="#dd0000"/><rect y="13.5" width="30" height="6.5" fill="#ffce00"/>',
+NED:'<rect width="30" height="7" fill="#ae1c28"/><rect y="7" width="30" height="6.5" fill="#fff"/><rect y="13.5" width="30" height="6.5" fill="#21468b"/>',
+COL:'<rect width="30" height="10" fill="#fcd116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#ce1126"/>',
+POR:'<rect width="12" height="20" fill="#006600"/><rect x="12" width="18" height="20" fill="#ff0000"/><circle cx="12" cy="10" r="3.2" fill="#ffdf00"/>',
+ENG:'<rect width="30" height="20" fill="#fff"/><rect x="13" width="4" height="20" fill="#ce1124"/><rect y="8" width="30" height="4" fill="#ce1124"/>'
+};
+const FN={ARG:'Argentina',BRA:'Brasil',URU:'Uruguay',FRA:'Francia',ESP:'España',ITA:'Italia',GER:'Alemania',NED:'Países Bajos',COL:'Colombia',POR:'Portugal',ENG:'Inglaterra'};
+const flagHTML=f=>!f?'':f.startsWith('data:')?`<img src="${f}" alt="">`:F[f]?`<svg viewBox="0 0 30 20" preserveAspectRatio="none">${F[f]}</svg>`:'';
+const crestHTML=c=>c.crest?`<img src="${c.crest}" alt="">`:'<div class="def"></div>';
+
+/* ---------- datos ---------- */
+const mk=(name,role,ata,reg,def,sav,c1,c2,flag)=>({name,role,ata,reg,def,sav,c1,c2,crest:'',flag});
+const defaults=()=>({
+ comp:'COPA CARTINHA ARGENTINA | FECHA 1',purple:'#38306a',
+ teams:[
+  {name:'TUBER FC',code:'TUB',s1:'#2a1a8a',s2:'#000000',cards:[
+   mk('E. MARTINEZ','ARQUERO',5,5,5,5,'#74acdf','#101010','ARG'),
+   mk('G. HERNANDEZ','DEFENSOR',9,8,5,5,'#ffc000','#000000','ARG'),
+   mk('L. MESSI','DELANTERO',5,6,10,5,'#f7b5cd','#231f20','ARG'),
+   mk('J. ALVAREZ','DELANTERO',5,6,9,5,'#cb3524','#272e61','ARG'),
+   mk('E. FERNANDEZ','MEDIOCAMPISTA',6,6,7,5,'#2a62c9','#0b1d4d','ARG'),
+   mk('R. DE PAUL','MEDIOCAMPISTA',7,6,7,5,'#cb3524','#272e61','ARG')]},
+  {name:'UTOPIA FC',code:'UTO',s1:'#8b1a1a',s2:'#ffffff',cards:[
+   mk('K. NAVAS','ARQUERO',5,5,5,5,'#e8e8e8','#7a1522','ESP'),
+   mk('S. RAMOS','DEFENSOR',8,8,6,5,'#e8e8e8','#1a2a6c','ESP'),
+   mk('K. MBAPPE','DELANTERO',4,4,11,5,'#f1c40f','#f5f5f5','FRA'),
+   mk('VINI JR.','DELANTERO',5,4,11,5,'#f1c40f','#f5f5f5','BRA'),
+   mk('J. BELLINGHAM','MEDIOCAMPISTA',6,6,7,5,'#f1c40f','#f5f5f5','ENG'),
+   mk('L. MODRIC','MEDIOCAMPISTA',7,5,8,5,'#f1c40f','#f5f5f5','POR')]}
+ ]});
+const valid=s=>s&&Array.isArray(s.teams)&&s.teams.length===2&&s.teams.every(t=>t&&Array.isArray(t.cards)&&t.cards.length===6&&t.cards.every(c=>c&&typeof c.name==='string'));
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s))return s}catch(e){}return defaults()}
+let D=load();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const kindOf=c=>c.role==='ARQUERO'?'gk':c.role==='DEFENSOR'?'def':'att';
+
+/* ---------- carta ---------- */
+function cardHTML(c){
+ const k=kindOf(c), fs=Math.min(11.5,112/Math.max(String(c.name).length,7));
+ const st=k==='gk'
+  ?`<div class="gkst"><b>ATAJADA</b><i>${c.sav}</i></div>`
+  :`<div class="st a" style="left:24%;top:34%"><b>ATA</b><span>${c.ata}</span></div><div class="st" style="left:57%;top:34%"><b>REG</b><span>${c.reg}</span></div><div class="st" style="left:24%;top:58%"><b>DEF</b><span>${c.def}</span></div>`;
+ return `<div class="card" style="--c1:${c.c1};--c2:${c.c2}"><div class="nm" style="font-size:${fs}cqw">${esc(c.name)}</div>${st}<div class="pos">${esc(c.role)}</div><div class="logo"><span>COPA<br>CARTINHA</span></div><div class="crest">${crestHTML(c)}</div><div class="flag">${flagHTML(c.flag)}</div></div>`;
+}
+
+/* ---------- estado de partida ---------- */
+let G=null;
+function fresh(){const p=G;return{id:(p?p.id:0)+1,phase:'setup',turn:1,side:0,score:[0,0],mode:p?p.mode:['H','H'],auto:p?p.auto:false,wait:[[],[]],on:[{gk:false,pl:null},{gk:false,pl:null}],pick:null,att:null,log:[]}}
+G=fresh();
+
+/* ---------- tablero ---------- */
+const FS=[[{k:'w1',l:6.8,t:15.5},{k:'w2',l:6.8,t:57.5},{k:'gk',l:30.7,t:15.5},{k:'pl',l:30.7,t:57.5}],
+          [{k:'gk',l:55.9,t:15.5},{k:'pl',l:55.9,t:57.5},{k:'w1',l:79.8,t:15.5},{k:'w2',l:79.8,t:57.5}]];
+const HL=[[3.4,18.3,33.4],[53.2,68.2,83.3]], HT=[8.9,57.4];
+const el={};
+function buildBoard(){
+ const f=$('#field'),h=$('#hands');
+ for(let t=0;t<2;t++){
+  for(const s of FS[t]){const d=document.createElement('div');d.className='slot';d.style.left=s.l+'%';d.style.top=s.t+'%';f.appendChild(d);el[`f${t}${s.k}`]=d}
+  for(let i=0;i<6;i++){const d=document.createElement('div');d.className='slot';d.style.left=HL[t][i%3]+'%';d.style.top=HT[i<3?0:1]+'%';d.dataset.t=t;d.dataset.i=i;h.appendChild(d);el[`h${t}${i}`]=d}
+ }
+}
+function put(slot,t,i,extraNum){
+ const c=i==null?null:D.teams[t].cards[i];
+ slot.classList.remove('pick','drop','armed');
+ if(c){slot.innerHTML=cardHTML(c);slot.dataset.card=t+'-'+i;slot.dataset.t=t;slot.dataset.i=i}
+ else{slot.innerHTML=extraNum?`<span class="num">${extraNum}</span>`:'';delete slot.dataset.card}
+}
+function renderBoard(){
+ const T=D.teams,root=$('#board').style;
+ root.setProperty('--s1a',T[0].s1);root.setProperty('--s2a',T[0].s2);root.setProperty('--s1b',T[1].s1);root.setProperty('--s2b',T[1].s2);
+ document.documentElement.style.setProperty('--purple',D.purple);
+ $('#turno').textContent='TURNO '+Math.min(G.turn,10);
+ $('#codeA').textContent=T[0].code;$('#codeB').textContent=T[1].code;
+ $('#codeA').classList.toggle('att',G.att===0);$('#codeB').classList.toggle('att',G.att===1);
+ $('#score').textContent=G.score[0]+' - '+G.score[1];
+ $('#comp').textContent=D.comp;
+ $('#lblA').textContent=T[0].name;$('#lblB').textContent=T[1].name;
+ $('#mA').textContent=T[0].name;$('#mB').textContent=T[1].name;
+ for(let t=0;t<2;t++){
+  const on=G.on[t],w=G.wait[t];
+  for(const n of [1,2]){const e=w.find(x=>Math.min(x.left,2)===n);put(el[`f${t}w${n}`],t,e?e.i:null,n)}
+  put(el[`f${t}gk`],t,on.gk?0:null);
+  put(el[`f${t}pl`],t,on.pl);
+  for(let i=0;i<6;i++){
+   const hidden=w.some(x=>x.i===i)||on.pl===i||(i===0&&on.gk);
+   put(el[`h${t}${i}`],t,hidden?null:i);
+  }
+ }
+ if(G.pick&&G.mode[G.pick.t]==='H'){for(const k of G.pick.keys)el[k].classList.add('pick');el[G.pick.target].classList.add('drop')}
+ netSync();
+}
+function flashSlot(t){const s=el[`f${t}pl`];s.classList.remove('flash');void s.offsetWidth;s.classList.add('flash')}
+function showPv(t,i){const c=D.teams[t].cards[i];if(c)$('#pv').innerHTML=cardHTML(c)}
+
+/* ---------- editor ---------- */
+const ed={t:0,i:0};
+const ROLES_ATT=['MEDIOCAMPISTA','DELANTERO'];
+function buildTeamForms(){
+ for(let t=0;t<2;t++){
+  $('#tm'+t).innerHTML=`<label class="f wide">Nombre<input type="text" maxlength="24" data-tm="${t}" data-k="name"></label>
+  <label class="f">Sigla (3 letras)<input type="text" maxlength="3" data-tm="${t}" data-k="code"></label><span></span>
+  <label class="f">Color lateral de arriba<input type="color" data-tm="${t}" data-k="s1"></label>
+  <label class="f">Color lateral de abajo<input type="color" data-tm="${t}" data-k="s2"></label>`;
+ }
+ $('#teamPick').innerHTML=[0,1].map(t=>`<button class="chip" data-et="${t}"></button>`).join('');
+}
+function syncTeamForms(){
+ for(let t=0;t<2;t++)for(const k of ['name','code','s1','s2'])$(`[data-tm="${t}"][data-k="${k}"]`).value=D.teams[t][k];
+ $('#e-comp').value=D.comp;$('#e-purple').value=D.purple;
+ $$('[data-et]').forEach(b=>{const t=+b.dataset.et;b.textContent=D.teams[t].name;b.setAttribute('aria-pressed',ed.t===t)});
+}
+function renderChips(){
+ $('#chips').innerHTML=D.teams[ed.t].cards.map((c,i)=>`<button class="chip" data-ec="${i}" aria-pressed="${ed.i===i}">${esc(c.name||'—')}</button>`).join('');
+}
+function renderCardForm(){
+ const c=D.teams[ed.t].cards[ed.i],k=kindOf(c);
+ const roleSel=k==='gk'?`<select disabled><option>ARQUERO</option></select>`:k==='def'?`<select disabled><option>DEFENSOR</option></select>`
+  :`<select data-c="role">${ROLES_ATT.map(r=>`<option ${r===c.role?'selected':''}>${r}</option>`).join('')}</select>`;
+ const stats=k==='gk'
+  ?`<label class="f">Atajada<input type="number" min="3" max="12" data-c="sav" value="${c.sav}"></label><span></span>`
+  :`<label class="f">ATA (tiro)<input type="number" min="2" max="12" data-c="ata" value="${c.ata}"></label>
+    <label class="f">REG (regate)<input type="number" min="2" max="12" data-c="reg" value="${c.reg}"></label>
+    <label class="f">DEF (defensa)<input type="number" min="2" max="12" data-c="def" value="${c.def}"></label><span></span>`;
+ $('#cardForm').innerHTML=`<label class="f wide">Nombre en la carta<input type="text" maxlength="20" data-c="name" value="${esc(c.name)}"></label>
+ <label class="f wide">Posición${roleSel}</label>${stats}
+ <label class="f">Color de la franja<input type="color" data-c="c1" value="${c.c1}"></label>
+ <label class="f">Color de la banda<input type="color" data-c="c2" value="${c.c2}"></label>
+ <label class="f">Escudo del club (imagen)<input type="file" accept="image/*" data-file="crest"></label>
+ <label class="f">Escudo<button class="btn ghost sm" data-clear="crest" type="button">Usar escudo de colores</button></label>
+ <label class="f">Bandera<select data-c="flag"><option value="">Sin bandera</option>${Object.keys(FN).map(x=>`<option value="${x}" ${c.flag===x?'selected':''}>${FN[x]}</option>`).join('')}${c.flag&&c.flag.startsWith('data:')?'<option value="'+esc(c.flag)+'" selected>Imagen propia</option>':''}</select></label>
+ <label class="f">Bandera (imagen)<input type="file" accept="image/*" data-file="flag"></label>`;
+ renderEdPv();
+}
+const renderEdPv=()=>{$('#edPv').innerHTML=cardHTML(D.teams[ed.t].cards[ed.i])};
+function shrink(file,max){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.width*s));cv.height=Math.max(1,Math.round(im.height*s));cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL('image/png'))};im.onerror=()=>res('');im.src=r.result};r.onerror=()=>res('');r.readAsDataURL(file)})}
+function refreshAll(){save();renderBoard();syncTeamForms();renderChips()}
+function wireEditor(){
+ document.addEventListener('input',e=>{
+  const x=e.target;
+  if(x.id==='e-comp'){D.comp=x.value;save();renderBoard();return}
+  if(x.id==='e-purple'){D.purple=x.value;save();renderBoard();return}
+  if(x.dataset.tm!==undefined){const t=+x.dataset.tm,k=x.dataset.k;D.teams[t][k]=k==='code'?x.value.toUpperCase():x.value;save();renderBoard();$$('[data-et]').forEach(b=>{b.textContent=D.teams[+b.dataset.et].name});return}
+  if(x.dataset.c){const c=D.teams[ed.t].cards[ed.i],k=x.dataset.c;
+   if(k==='sav')c.sav=clamp(x.value,3,12);else if(k==='ata'||k==='reg'||k==='def')c[k]=clamp(x.value,2,12);
+   else c[k]=k==='name'?x.value.toUpperCase():x.value;
+   save();renderBoard();renderEdPv();if(k==='name')renderChips()}
+ });
+ document.addEventListener('change',async e=>{
+  const x=e.target;
+  if(x.dataset.file){const f=x.files&&x.files[0];if(!f)return;const d=await shrink(f,x.dataset.file==='crest'?160:200);if(!d)return;
+   D.teams[ed.t].cards[ed.i][x.dataset.file]=d;save();renderBoard();renderCardForm()}
+  else if(x.dataset.c==='flag'){renderCardForm()}
+ });
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.et!==undefined){ed.t=+b.dataset.et;ed.i=0;syncTeamForms();renderChips();renderCardForm()}
+  else if(b.dataset.ec!==undefined){ed.i=+b.dataset.ec;renderChips();renderCardForm()}
+  else if(b.dataset.clear){D.teams[ed.t].cards[ed.i][b.dataset.clear]='';save();renderBoard();renderCardForm()}
+ });
+ const msg=(m)=>{$('#ioMsg').textContent=m;setTimeout(()=>{$('#ioMsg').textContent=''},4000)};
+ $('#expBtn').onclick=()=>{$('#io').value=JSON.stringify(D);msg('Listo para copiar.')};
+ $('#cpBtn').onclick=async()=>{if(!$('#io').value)$('#io').value=JSON.stringify(D);try{await navigator.clipboard.writeText($('#io').value);msg('Copiado.')}catch(e){$('#io').select();msg('Seleccioné el texto, copialo con Ctrl+C.')}};
+ $('#impBtn').onclick=()=>{try{const s=JSON.parse($('#io').value);if(!valid(s))throw 0;D=s;ed.t=0;ed.i=0;refreshAll();renderCardForm();msg('Importado.')}catch(e){msg('El texto no es válido.')}};
+ let armed=false;
+ $('#rstBtn').onclick=()=>{const b=$('#rstBtn');if(!armed){armed=true;b.textContent='Tocá de nuevo para confirmar';setTimeout(()=>{armed=false;b.textContent='Restaurar ejemplo'},3000);return}
+  armed=false;b.textContent='Restaurar ejemplo';D=defaults();ed.t=0;ed.i=0;refreshAll();renderCardForm();msg('Se restauró el ejemplo.')};
+}
+/* ---- continúa en el motor de juego ---- */
+
+/* ---------- dados, relato ---------- */
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const dieHTML=n=>`<div class="die${n?'':' empty'}">${[0,1,2,3,4,5,6,7,8].map(i=>n&&PIPS[n].includes(i)?'<span class="pip"></span>':'<span></span>').join('')}</div>`;
+let DICE=[0,0],ROLLING=false,AW=null,ST={s:'',n:''};
+const showDice=(a,b,quiet)=>{$('#d1').innerHTML=dieHTML(a);$('#d2').innerHTML=dieHTML(b);$('#sum').textContent=a&&b?String(a+b):'';if(!quiet){DICE=[a,b];netSync()}};
+const helpOn=()=>$('#help').checked;
+const setStatus=(s,n)=>{ST={s,n:n||''};$('#status').textContent=s;$('#need').textContent=helpOn()&&n?n:'';netSync()};
+function renderLog(){$('#log').innerHTML=G.log.map(l=>`<li class="${l.cls||''}">${esc(l.text)}</li>`).join('')}
+function say(text,cls){G.log.unshift({text,cls});if(G.log.length>80)G.log.pop();renderLog();netSync()}
+let rollRes=null,pickRes=null,nextRes=null,armed=null;
+const chk=id=>{if(G.id!==id)throw 'abort'};
+const d6=()=>1+Math.floor(Math.random()*6);
+const code=t=>D.teams[t].code;
+const anyHuman=()=>G.mode.includes('H');
+
+/* tirada lenta: el jugador aprieta, los dados ruedan unos segundos */
+async function roll(my,t,msg,hint){
+ chk(my);
+ setStatus(`${code(t)} · ${msg}`,hint);
+ if(G.mode[t]!=='C'){
+  AW={kind:'roll',t,label:`Tirar los dados (${code(t)})`};
+  const b=$('#rollBtn');
+  if(G.mode[t]==='H'){b.textContent=AW.label;b.hidden=false;try{b.focus({preventScroll:true})}catch(e){}}
+  netSync();
+  await new Promise(r=>{rollRes=r});
+  b.hidden=true;AW=null;
+ }else await sleep(reduce?200:1200);
+ chk(my);
+ const a=d6(),b2=d6(),row=$('.dice-row');
+ row.classList.add('rolling');ROLLING=true;netSync();
+ const t0=performance.now(),dur=reduce?500:2400;let delay=55;
+ while(performance.now()-t0<dur){showDice(d6(),d6(),true);await sleep(delay);delay=Math.min(delay*1.1,240);chk(my)}
+ ROLLING=false;showDice(a,b2);row.classList.remove('rolling');
+ await sleep(reduce?200:900);chk(my);
+ return a+b2;
+}
+/* espera a que los jugadores confirmen antes de seguir */
+async function ok(my,label){
+ if(G.mode.some(m=>m!=='C')){
+  AW={kind:'next',label:label||'Continuar'};
+  const b=$('#nextBtn');
+  if(G.mode.includes('H')){b.textContent=AW.label;b.hidden=false;try{b.focus({preventScroll:true})}catch(e){}}
+  netSync();
+  await new Promise(r=>{nextRes=r});
+  b.hidden=true;AW=null;netSync();
+ }else await sleep(reduce?300:2000);
+ chk(my);
+}
+async function res(my,text,cls){say(text,cls);setStatus(text,'');await ok(my)}
+
+/* poner una carta en la cancha arrastrándola (o tocándola y tocando el lugar marcado) */
+async function place(my,t,keys,target,msg,hint,auto){
+ chk(my);
+ if(G.mode[t]==='C'){setStatus(`${code(t)} (computadora) elige…`,'');await sleep(reduce?200:1300);chk(my);return auto()}
+ setStatus(msg,hint);
+ G.pick={t,keys,target};armed=null;renderBoard();
+ const i=await new Promise(r=>{pickRes=r});
+ chk(my);G.pick=null;return i;
+}
+function finishPick(i){
+ if(NET.role==='guest'){armed=null;sendInput({type:'pick',i});return}
+ const r=pickRes;pickRes=null;armed=null;if(r)r(i);
+}
+const canAct=()=>G.pick&&G.mode[G.pick.t]==='H'&&(NET.role==='guest'||pickRes);
+
+/* ---------- reglas ---------- */
+async function shoot(my,s,d,P){
+ const K=D.teams[d].cards[0];let goal=false;
+ for(;;){
+  const r=await roll(my,s,`${P.name} tira al arco`,`Necesita ${P.ata} o más. Con 12 es gol directo.`);
+  if(r===12){G.score[s]++;renderBoard();flashSlot(s);await res(my,`${r}: ¡Golazo de ${P.name}! Entra sin que el arquero la vea.`,'goal');goal=true;break}
+  if(r<P.ata){await res(my,`${r}: ${P.name} la tira afuera.`);break}
+  await res(my,`${r}: ${P.name} patea al arco.`);
+  if(!G.on[d].gk){
+   await place(my,d,[`h${d}0`],`f${d}gk`,`${code(d)}: arrastrá a tu arquero al arco`,'Es el arquero de tu equipo.',()=>0);
+   G.on[d].gk=true;renderBoard();
+  }
+  const g=await roll(my,d,`${K.name} intenta atajar`,`Ataja con ${K.sav} o más. Con ${K.sav} o ${K.sav+1} hay rebote. Con menos de ${K.sav} es gol.`);
+  if(g<K.sav){G.score[s]++;renderBoard();flashSlot(s);await res(my,`${g}: ¡GOOOL de ${P.name}! ${K.name} no llega.`,'goal');goal=true;break}
+  if(g<=K.sav+1){await res(my,`${g}: ${K.name} la desvía y ${P.name} tiene otra chance.`);continue}
+  await res(my,`${g}: ${K.name} ataja sin problemas.`);break;
+ }
+ G.on[d].gk=false;renderBoard();
+ return goal;
+}
+
+async function counterAtk(my,o,t){
+ const Dd=D.teams[o].cards[1];
+ G.att=o;renderBoard();
+ say(`Contraataque de ${code(o)}: ${Dd.name} sale sin gastar turno.`,'sys');
+ const r=await roll(my,o,`${Dd.name} regatea en el contraataque`,`Necesita ${Dd.reg} o más. Con 12 pasa seguro.`);
+ if(r===12||r>=Dd.reg){await res(my,`${r}: ${Dd.name} deja a todos atrás.`);await shoot(my,o,t,Dd)}
+ else await res(my,`${r}: ${Dd.name} pierde la pelota y se corta el contraataque.`);
+}
+
+async function playTurn(my){
+ const t=G.side,o=1-t,T=D.teams,At=T[t].cards,Df=T[o].cards;
+ G.att=t;showDice(0,0);renderBoard();
+ const avail=[2,3,4,5].filter(i=>!G.wait[t].some(x=>x.i===i));
+ const pi=await place(my,t,avail.map(i=>`h${t}${i}`),`f${t}pl`,
+  `${code(t)} ataca: arrastrá un jugador a la cancha`,'Elegí quién encara. Los de la lista de espera no se pueden usar.',
+  ()=>avail.slice().sort((a,b)=>(At[a].reg+At[a].ata)-(At[b].reg+At[b].ata)||Math.random()-.5)[0]);
+ const A=At[pi],Dd=Df[1];
+ G.on[t].pl=pi;renderBoard();
+ say(`Turno ${G.turn} · ${code(t)} ataca con ${A.name}.`,'sys');
+ let passed=false,counter=false,goal=false;
+ const r1=await roll(my,t,`${A.name} intenta regatear`,`Necesita ${A.reg} o más. Con 12 pasa seguro.`);
+ if(r1===12){passed=true;await res(my,`${r1}: ${A.name} se escapa y ni siquiera hay defensor que lo toque.`)}
+ else if(r1>=A.reg){
+  await res(my,`${r1}: ${A.name} regatea y encara al defensor.`);
+  await place(my,o,[`h${o}1`],`f${o}pl`,`${code(o)}: arrastrá a tu defensor a la cancha`,'Es el defensor de tu equipo.',()=>1);
+  G.on[o].pl=1;renderBoard();
+  const r2=await roll(my,o,`${Dd.name} intenta defender`,`Necesita ${Dd.def} o más. Con 12 contraataca.`);
+  if(r2===12){counter=true;await res(my,`${r2}: ¡${Dd.name} recupera y sale al contraataque!`)}
+  else if(r2>=Dd.def)await res(my,`${r2}: ${Dd.name} corta la jugada.`);
+  else{passed=true;await res(my,`${r2}: ${Dd.name} llega tarde y ${A.name} pasa.`)}
+ }else await res(my,`${r1}: ${A.name} pierde la pelota en el regate.`);
+ if(passed)goal=await shoot(my,t,o,A);
+ /* la lista de espera avanza; si no hubo gol, el atacante se suma */
+ const adv=G.wait[t].length>0;
+ G.wait[t]=G.wait[t].map(x=>({i:x.i,left:x.left-1})).filter(x=>x.left>0);
+ renderBoard();
+ if(!goal){
+  await place(my,t,[`f${t}pl`],`f${t}w2`,`${code(t)}: llevá a ${A.name} a la lista de espera`,'Se pierde los próximos 2 turnos.',()=>pi);
+  G.wait[t].push({i:pi,left:2});say(`${A.name} va a la lista de espera.`,'sys');
+ }else say(`${A.name} vuelve a la mano y puede atacar de nuevo.`,'sys');
+ G.on[t].pl=null;renderBoard();
+ if(counter){
+  G.on[o].pl=1;renderBoard();
+  await counterAtk(my,o,t);
+ }
+ G.on=[{gk:false,pl:null},{gk:false,pl:null}];G.att=null;renderBoard();
+}
+
+async function between(my){
+ setStatus(`Fin de la jugada. Sigue ${code(G.side)}.`,'');
+ await ok(my,'Siguiente jugada');
+}
+
+function finish(){
+ G.phase='end';G.att=null;renderBoard();
+ const [a,b]=G.score,T=D.teams;
+ const txt=a===b?`Final: empate ${a} a ${b}.`:`Final: gana ${T[a>b?0:1].name} ${Math.max(a,b)} a ${Math.min(a,b)}.`;
+ setStatus(txt,'');say(txt,'goal');
+ $('#resetBtn').textContent='Revancha';
+}
+
+async function matchLoop(my){
+ try{
+  while(G.turn<=10){
+   await playTurn(my);
+   if(G.side===1){G.turn++;G.side=0}else G.side=1;
+   renderBoard();
+   if(G.turn>10)break;
+   await between(my);
+  }
+  finish();
+ }catch(e){if(e!=='abort')throw e}
+}
+
+async function startMatch(){
+ if(NET.role==='host'){
+  if(!NET.joined){netMsg('Todavía no se conectó tu rival.');return}
+  G.mode=['H','R'];
+  try{await publishDecks()}catch(e){netMsg('No pude subir los equipos a la sala.');return}
+ }else G.mode=[$('#modeA').value,$('#modeB').value];
+ G.phase='play';$('#setup').hidden=true;$('#inGame').hidden=false;$('#resetBtn').textContent='Reiniciar';
+ G.log=[];renderLog();
+ say(`Arranca el partido: ${D.teams[0].name} contra ${D.teams[1].name}.`,'sys');
+ matchLoop(G.id);
+}
+function resetMatch(){
+ rollRes=pickRes=nextRes=null;armed=null;AW=null;ROLLING=false;
+ G=fresh();
+ if(NET.role==='host')G.mode=['H','R'];
+ $('#rollBtn').hidden=true;$('#nextBtn').hidden=true;$('#setup').hidden=false;$('#inGame').hidden=true;
+ $('#modeA').value=G.mode[0];$('#modeB').value=G.mode[1];
+ showDice(0,0);setStatus(NET.role==='host'?`Sala ${NET.code}. Cuando tu rival esté conectado, empezá el partido.`:'Elegí cómo juega cada equipo y empezá el partido.','');$('#log').innerHTML='';renderBoard();updateNetUI();
+}
+
+/* ---------- arrastrar cartas ---------- */
+let drag=null;
+function mv(e){
+ if(!drag)return;
+ if(!drag.moved){
+  if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;
+  drag.moved=true;
+  const g=document.createElement('div');g.id='ghost';g.style.width=drag.src.offsetWidth*1.08+'px';g.innerHTML=drag.src.innerHTML;
+  document.body.appendChild(g);drag.g=g;drag.src.classList.add('dragging');
+ }
+ drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px';
+}
+function up(e){
+ window.removeEventListener('pointermove',mv);
+ const d=drag;drag=null;if(!d)return;
+ if(d.g)d.g.remove();d.src.classList.remove('dragging');
+ if(!canAct())return;
+ if(d.moved){
+  const r=el[G.pick.target].getBoundingClientRect(),m=28;
+  if(e.clientX>=r.left-m&&e.clientX<=r.right+m&&e.clientY>=r.top-m&&e.clientY<=r.bottom+m)finishPick(d.i);
+ }else{armed=d.i;$$('.slot.armed').forEach(s=>s.classList.remove('armed'));d.src.classList.add('armed')}
+}
+
+
+/* ---------- online (conexión directa entre navegadores, PeerJS) ---------- */
+const NET={role:null,code:'',peer:null,conn:null,ref:false,lastSeq:0,joined:false,seq:0};
+const netMsg=m=>{$('#netMsg').textContent=m||''};
+let syncT=null,lastJSON='';
+function netSync(){if(NET.role!=='host'||!NET.ref||!NET.conn||!NET.conn.open)return;clearTimeout(syncT);syncT=setTimeout(flush,60)}
+function stateObj(){
+ return{turn:G.turn,side:G.side,score:G.score,wait:G.wait,on:G.on,att:G.att,pick:G.pick||null,phase:G.phase,log:G.log.slice(0,40),st:ST.s,nd:ST.n,dice:DICE,rolling:ROLLING,aw:AW||null};
+}
+function flush(){
+ if(!NET.conn||!NET.conn.open)return;
+ const o=stateObj(),j=JSON.stringify(o);if(j===lastJSON)return;
+ lastJSON=j;
+ try{NET.conn.send({k:'state',s:o})}catch(e){lastJSON=''}
+}
+const deckObj=t=>({team:D.teams[t],comp:D.comp,purple:D.purple});
+function sendDecks(){if(NET.conn&&NET.conn.open)for(const i of [0,1])NET.conn.send({k:'deck',i,d:deckObj(i)})}
+async function publishDecks(){sendDecks()}
+const clone=x=>JSON.parse(JSON.stringify(x));
+function updateNetUI(){
+ const host=NET.role==='host',guest=NET.role==='guest';
+ $('#mkRoom').hidden=!!NET.role;$('#joinRow').hidden=!!NET.role;
+ $('#leaveRoom').hidden=!NET.role;
+ $('#roomCode').hidden=!host;$('#roomCode').textContent=host?NET.code:'';
+ if(host){
+  $('#modeA').value='H';$('#modeB').value='R';$('#modeA').disabled=true;$('#modeB').disabled=true;
+  $('#startBtn').disabled=!NET.joined&&G.phase==='setup';
+  netMsg(NET.joined?'Tu rival está conectado.':'Pasale este código a tu rival. Tiene que abrir este mismo link y tocar Unirme.');
+ }
+ if(guest){$('#setup').hidden=true;$('#inGame').hidden=true;$('[data-tab="edit"]').hidden=true}
+}
+function genCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ';let c='';for(let i=0;i<4;i++)c+=A[Math.floor(Math.random()*A.length)];return c}
+function createRoom(){
+ if(!window.Peer){netMsg('No se pudo cargar la conexión online. Revisá tu internet y recargá la página.');return}
+ netMsg('Creando sala…');
+ let tries=0;
+ const attempt=()=>{
+  const code=genCode(),peer=new window.Peer('cartinha-'+code);
+  peer.on('open',()=>{
+   NET.peer=peer;NET.code=code;NET.role='host';NET.ref=true;NET.joined=false;G.mode=['H','R'];
+   setStatus(`Sala ${code} creada. Esperando a tu rival…`,'');updateNetUI();
+  });
+  peer.on('connection',conn=>{
+   if(NET.conn&&NET.conn.open){conn.on('open',()=>conn.close());return}
+   NET.conn=conn;NET.lastSeq=0;
+   conn.on('open',()=>{
+    NET.joined=true;lastJSON='';sendDecks();flush();updateNetUI();
+    if(G.phase==='setup')setStatus(`Sala ${NET.code}: rival conectado. Podés empezar el partido.`,'');
+   });
+   conn.on('data',m=>{if(m&&m.k==='in')onGuestInput(m.d)});
+   conn.on('close',()=>{if(NET.conn===conn){NET.conn=null;NET.joined=false;updateNetUI();netMsg('Tu rival se desconectó. Puede volver a entrar con el mismo código.')}});
+  });
+  peer.on('error',e=>{
+   if(e.type==='unavailable-id'&&!NET.role&&++tries<6){try{peer.destroy()}catch(x){}attempt();return}
+   netMsg('Problema de conexión: '+(e.type||'desconocido'));
+  });
+ };
+ attempt();
+}
+function onGuestInput(d){
+ if(!d||!(d.seq>NET.lastSeq))return;
+ NET.lastSeq=d.seq;
+ if(d.type==='roll'&&AW&&AW.kind==='roll'&&AW.t===1&&rollRes){const r=rollRes;rollRes=null;r()}
+ else if(d.type==='next'&&AW&&AW.kind==='next'&&nextRes){const r=nextRes;nextRes=null;r()}
+ else if(d.type==='pick'&&G.pick&&G.pick.t===1&&pickRes&&G.pick.keys.some(k=>el[k].dataset.i==d.i))finishPick(+d.i);
+}
+function sendInput(o){
+ if(NET.conn&&NET.conn.open)NET.conn.send({k:'in',d:{...o,seq:++NET.seq}});
+ else netMsg('Se cortó la conexión con el anfitrión.');
+}
+let gRollT=null;
+function applyState(s){
+ if(!s)return;
+ G.turn=s.turn;G.side=s.side;G.score=s.score;G.wait=s.wait;G.on=s.on;G.att=s.att;G.pick=s.pick;G.phase=s.phase;G.log=s.log||[];
+ renderBoard();renderLog();
+ $('#status').textContent=s.st||'';ST={s:s.st,n:s.nd};$('#need').textContent=helpOn()&&s.nd?s.nd:'';
+ if(s.rolling){if(!gRollT){$('.dice-row').classList.add('rolling');gRollT=setInterval(()=>showDice(d6(),d6(),true),110)}}
+ else{if(gRollT){clearInterval(gRollT);gRollT=null;$('.dice-row').classList.remove('rolling')}showDice(s.dice[0],s.dice[1],true)}
+ AW=s.aw;
+ const rb=$('#rollBtn'),nb=$('#nextBtn');
+ rb.hidden=!(AW&&AW.kind==='roll'&&AW.t===1);if(!rb.hidden)rb.textContent=AW.label;
+ nb.hidden=!(AW&&AW.kind==='next');if(!nb.hidden)nb.textContent=AW.label;
+}
+function joinRoom(){
+ const code=$('#joinCode').value.trim().toUpperCase();
+ if(!/^[A-Z]{4}$/.test(code)){netMsg('El código tiene 4 letras.');return}
+ if(!window.Peer){netMsg('No se pudo cargar la conexión online. Revisá tu internet y recargá la página.');return}
+ netMsg('Conectando…');
+ const peer=new window.Peer();NET.peer=peer;
+ let opened=false;
+ const fail=m=>{if(opened)return;clearTimeout(to);try{peer.destroy()}catch(e){}NET.peer=null;NET.conn=null;netMsg(m)};
+ const to=setTimeout(()=>fail('No pude entrar a la sala. Revisá el código y tu conexión.'),15000);
+ peer.on('open',()=>{
+  const conn=peer.connect('cartinha-'+code,{reliable:true});NET.conn=conn;
+  conn.on('open',()=>{
+   opened=true;clearTimeout(to);
+   NET.role='guest';NET.code=code;G.mode=['R','H'];updateNetUI();
+   netMsg(`Estás en la sala ${code} jugando con el equipo 2. Esperá a que el anfitrión empiece.`);
+   sendInput({type:'join'});
+  });
+  conn.on('data',m=>{
+   if(!m)return;
+   if(m.k==='state')applyState(m.s);
+   else if(m.k==='deck'){const d=m.d;D.teams[m.i]=d.team;D.comp=d.comp;D.purple=d.purple;renderBoard();$('#mA').textContent=D.teams[0].name;$('#mB').textContent=D.teams[1].name}
+  });
+  conn.on('close',()=>{netMsg('Se cortó la conexión con el anfitrión. Tocá Salir de la sala y volvé a entrar con el código.');$('#leaveRoom').hidden=false});
+ });
+ peer.on('error',e=>{
+  if(!opened)fail(e.type==='peer-unavailable'?'No existe esa sala. Revisá el código.':'No pude conectar: '+(e.type||'error'));
+  else netMsg('Problema de conexión: '+(e.type||'error'));
+ });
+}
+function leaveRoom(){try{if(NET.peer)NET.peer.destroy()}catch(e){}location.reload()}
+function initNet(){
+ if(!window.Peer)return;
+ $('#netBox').hidden=false;
+ $('#mkRoom').onclick=createRoom;$('#joinBtn').onclick=joinRoom;$('#leaveRoom').onclick=leaveRoom;
+ $('#joinCode').addEventListener('keydown',e=>{if(e.key==='Enter')joinRoom()});
+}
+(function loadPeer(){
+ if(window.Peer){initNet();return}
+ const urls=['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'];
+ const tryLoad=i=>{
+  if(i>=urls.length){$('#netBox').hidden=true;return}
+  const sc=document.createElement('script');sc.src=urls[i];
+  sc.onload=initNet;sc.onerror=()=>tryLoad(i+1);document.head.appendChild(sc);
+ };
+ tryLoad(0);
+})();
+
+/* ---------- arranque ---------- */
+buildBoard();buildTeamForms();syncTeamForms();renderChips();renderCardForm();wireEditor();
+showDice(0,0);renderBoard();showPv(0,2);
+$('#startBtn').onclick=startMatch;
+$('#resetBtn').onclick=resetMatch;
+$('#rollBtn').onclick=()=>{if(NET.role==='guest'){$('#rollBtn').hidden=true;sendInput({type:'roll'});return}if(rollRes){const r=rollRes;rollRes=null;r()}};
+$('#nextBtn').onclick=()=>{if(NET.role==='guest'){$('#nextBtn').hidden=true;sendInput({type:'next'});return}if(nextRes){const r=nextRes;nextRes=null;r()}};
+$('#help').onchange=()=>{if(!helpOn())$('#need').textContent=''};
+$('#board').addEventListener('pointerdown',e=>{
+ const s=e.target.closest('.slot');
+ if(!s||!canAct()||!s.classList.contains('pick')||e.button>0)return;
+ e.preventDefault();
+ drag={i:+s.dataset.i,src:s,x:e.clientX,y:e.clientY,moved:false,g:null};
+ window.addEventListener('pointermove',mv);
+ window.addEventListener('pointerup',up,{once:true});
+});
+$('#board').addEventListener('click',e=>{
+ const s=e.target.closest('.slot');if(!s)return;
+ if(canAct()&&armed!=null&&s===el[G.pick.target]){finishPick(armed);return}
+ if(s.dataset.card){const [t,i]=s.dataset.card.split('-').map(Number);showPv(t,i)}
+});
+$$('[data-tab]').forEach(b=>b.onclick=()=>{
+ $$('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));
+ $$('[data-pane]').forEach(p=>p.classList.toggle('on',p.dataset.pane===b.dataset.tab));
+ if(b.dataset.tab==='edit'){syncTeamForms();renderChips();renderCardForm()}
+});
+})();
+
+</script>
+</body></html>
