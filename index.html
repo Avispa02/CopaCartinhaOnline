@@ -2,7 +2,7 @@
 <title>Cartinha</title>
 <meta name="claude:search" content="Juego de cartas de fútbol 1 contra 1 para jugar en la computadora. Cada equipo tiene seis cartas de jugadores con tiro, regate y defensa, se tiran dos dados y gana quien mete más goles en diez turnos. Tablero tipo marcador con equipos, colores y cartas personalizables. Se parece a un juego de mesa con dados y a un álbum de figuritas.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;800&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#15122b;--panel:#201c3d;--panel2:#2a2550;--line:#3d3770;--ink:#eceaf7;--mute:#a9a5cc;--accent:#ffd23f;--good:#5fd08a;--bad:#ff7a7a;
 --purple:#38306a;--slot:#9b98b6;--plum:#2f2870;--gray:#a9a9a9;--dark:#2e2e2e;--hand:#aaaaaa;
@@ -51,23 +51,25 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media (prefers-reduced-motion:reduce){.slot.pick,.slot.flash{animation:none}}
 
 /* ===== carta ===== */
-.card{position:relative;container-type:inline-size;width:100%;aspect-ratio:848/475;overflow:hidden;font-family:var(--head);color:#fff;text-transform:uppercase;font-weight:400;
-background:linear-gradient(210deg,#2b2b2b 0 38%,var(--c2) 38% 54%,var(--c1) 54% 66%,#2b2b2b 66%)}
-.card .nm{position:absolute;left:0;right:0;top:5%;text-align:center;line-height:1.1;white-space:nowrap;color:#f6f5ff;-webkit-text-stroke:.7cqw #000;paint-order:stroke fill}
-.card .st{position:absolute;display:flex;gap:2.6cqw;align-items:baseline;font-size:8.6cqw;line-height:1}
-.card .st b{font-weight:400;color:transparent;-webkit-text-stroke:.35cqw #fff;paint-order:stroke fill}
-.card .st.a b{color:var(--c1);-webkit-text-stroke-color:#000}
-.card .gkst{position:absolute;left:0;right:0;top:30%;display:flex;flex-direction:column;align-items:center;line-height:1}
-.card .gkst b{font-weight:400;font-size:8.6cqw;color:transparent;-webkit-text-stroke:.35cqw #fff;paint-order:stroke fill}
-.card .gkst i{font-style:normal;font-size:19cqw;margin-top:1cqw;-webkit-text-stroke:.6cqw #000;paint-order:stroke fill}
-.card .pos{position:absolute;left:0;right:0;bottom:4.5%;text-align:center;font-size:6.6cqw;line-height:1}
-.card .logo{position:absolute;left:2.5%;bottom:4%;width:16.5%;aspect-ratio:1.18;background:#5a9bf2;border-radius:10%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--body);font-weight:700;font-size:2.7cqw;line-height:1.15;color:#fff;box-shadow:0 -1.6cqw 0 -.5cqw #f2c230,0 -3cqw 0 -1cqw #fff}
-.card .crest{position:absolute;right:3.6%;bottom:17%;width:7.8%;aspect-ratio:40/46;display:flex}
-.card .crest img,.card .crest svg{width:100%;height:100%;object-fit:contain}
-.card .crest .def{width:100%;height:100%;clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%);background:repeating-linear-gradient(90deg,var(--c1) 0 12.5%,var(--c2) 12.5% 25%)}
-.card .flag{position:absolute;right:2.6%;bottom:3.5%;width:9.5%;aspect-ratio:3/2;border-radius:.8cqw;overflow:hidden;background:rgba(255,255,255,.08)}
-.card .flag img,.card .flag svg{width:100%;height:100%;display:block;object-fit:cover}
-
+.card{position:relative;container-type:inline-size;width:100%;aspect-ratio:655/471;overflow:hidden;font-family:"Anton","Impact","Arial Narrow",sans-serif;color:#fff;text-transform:uppercase;font-weight:400;line-height:1;background:#563a08;border-radius:1.2cqw}
+.card .bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.card .nm{position:absolute;left:3%;right:3%;top:5.5%;text-align:center;white-space:nowrap;letter-spacing:.01em}
+.card .rw{position:absolute;left:0;right:0;height:11%;transform:translateY(-50%)}
+.card .lb{position:absolute;right:76.3%;top:50%;transform:translateY(-50%);font-size:9.6cqw}
+.card .br{position:absolute;left:27.6%;top:2%;bottom:2%;width:.75%;background:#fff}
+.card .vl{position:absolute;left:32%;top:50%;transform:translateY(-50%);font-size:9.6cqw}
+.card .circ{position:absolute;left:47.6%;top:36.8%;width:28.4%;aspect-ratio:1;border:1.1cqw solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19cqw}
+.card .circ span{margin-top:-.4cqw}
+.card .cr{position:absolute;left:85.6%;top:36.5%;width:7.2%;aspect-ratio:40/46}
+.card .cr img,.card .cr svg{width:100%;height:100%;object-fit:contain;display:block}
+.card .fl{position:absolute;left:85%;top:52.6%;width:8.4%;aspect-ratio:3/2;border-radius:.6cqw;overflow:hidden;background:rgba(255,255,255,.12)}
+.card .fl img,.card .fl svg{width:100%;height:100%;display:block;object-fit:cover}
+.card .ps{position:absolute;left:80%;width:13%;text-align:center;top:66%;font-size:7.4cqw}
+.card .ct{position:absolute;left:31.6%;top:87.5%;font-size:5.1cqw;white-space:nowrap}
+.card .lg{position:absolute;left:63%;top:84.5%;width:7.6%;aspect-ratio:50/52}
+.card .lg svg{width:100%;height:100%;display:block}
+.slot>.card{height:100%;width:auto;flex:none}
+.slot[data-card]{background:transparent}
 /* ===== paneles ===== */
 .grid{display:grid;gap:16px;margin-top:16px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.8fr)}
 @media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
@@ -85,7 +87,7 @@ background:linear-gradient(210deg,#2b2b2b 0 38%,var(--c2) 38% 54%,var(--c1) 54% 
 .btn.sm{padding:7px 12px;font-size:.85rem}
 .btn:hover{filter:brightness(1.08)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.setup{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;margin-bottom:12px}
+.setup{display:grid;grid-template-columns:auto minmax(0,1.3fr) minmax(0,1fr);gap:8px 12px;align-items:center;margin-bottom:12px}
 label.f{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--mute);min-width:0}
 input[type=text],input[type=number],select,textarea{font:inherit;color:var(--ink);background:#15122b;border:1px solid var(--line);border-radius:7px;padding:8px 10px;width:100%;min-width:0}
 input[type=color]{width:100%;height:38px;padding:2px;background:#15122b;border:1px solid var(--line);border-radius:7px}
@@ -125,6 +127,15 @@ textarea{min-height:120px;font-family:ui-monospace,Menlo,monospace;font-size:.78
 .dice-row{min-height:78px}
 #sum{font-size:2rem}
 [hidden]{display:none!important}
+.lu{display:flex;flex-direction:column;gap:6px}
+#lineup0 h3,#lineup1 h3{font-family:var(--disp);font-size:.8rem;font-weight:600;margin:0 0 8px;color:var(--accent)}
+.lr{display:grid;grid-template-columns:minmax(0,1fr) 38px 32px 110px;gap:8px;align-items:center;padding:5px 8px;border-radius:7px;background:var(--panel2);border-left:4px solid var(--line)}
+.lr.tier-oro{border-color:#daa540}.lr.tier-plata{border-color:#9a9a9a}.lr.tier-bronce{border-color:#8a6a35}
+.lr .ln{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lr .lp{color:var(--mute);font-size:.8rem}.lr .lv{font-variant-numeric:tabular-nums;font-weight:700}
+.lr select{padding:5px 6px}
+.lm{font-size:.85rem;margin:8px 0 0}.lm.good{color:var(--good)}.lm.bad{color:var(--bad)}
+.chip.tier-oro{border-color:#daa540}.chip.tier-plata{border-color:#9a9a9a}.chip.tier-bronce{border-color:#8a6a35}
+.chip[aria-pressed=true].tier-oro,.chip[aria-pressed=true].tier-plata,.chip[aria-pressed=true].tier-bronce{border-color:var(--accent)}
 .netbox{border:1px dashed var(--line);border-radius:8px;padding:10px;margin:12px 0}
 .roomcode{font-family:var(--disp);font-weight:800;font-size:2rem;letter-spacing:.3em;color:var(--accent);margin:8px 0 0}
 .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -182,9 +193,14 @@ textarea{min-height:120px;font-family:ui-monospace,Menlo,monospace;font-size:.78
       </div>
       <div id="setup">
         <div class="setup">
-          <span id="mA">TUB</span><select id="modeA"><option value="H">Humano</option><option value="C">Computadora</option></select>
-          <span id="mB">UTO</span><select id="modeB"><option value="H">Humano</option><option value="C">Computadora</option></select>
+          <span>Equipo 1</span>
+          <select id="teamSelA" aria-label="Equipo 1"><option value="rayo">Rayo Amarillo</option><option value="wasp">Wasp Warriors</option><option value="utopia">Utopia FC</option><option value="custom">Personalizado</option></select>
+          <select id="modeA" aria-label="Jugador del equipo 1"><option value="H">Humano</option><option value="C">Computadora</option></select>
+          <span>Equipo 2</span>
+          <select id="teamSelB" aria-label="Equipo 2"><option value="rayo">Rayo Amarillo</option><option value="wasp">Wasp Warriors</option><option value="utopia">Utopia FC</option><option value="custom">Personalizado</option></select>
+          <select id="modeB" aria-label="Jugador del equipo 2"><option value="H">Humano</option><option value="C">Computadora</option></select>
         </div>
+        <p class="hint" id="lineWarn" hidden style="color:var(--bad)">Una alineación está incompleta. Armala en la pestaña Equipos y cartas.</p>
         <div class="row">
           <button class="btn" id="startBtn">Empezar partido</button>
         </div>
@@ -214,17 +230,24 @@ textarea{min-height:120px;font-family:ui-monospace,Menlo,monospace;font-size:.78
     </div>
   </div>
   <div class="ed" style="margin-bottom:16px">
-    <div class="panel"><h2>Equipo 1</h2><div class="fg" id="tm0"></div></div>
-    <div class="panel"><h2>Equipo 2</h2><div class="fg" id="tm1"></div></div>
+    <div class="panel"><h2>Colores y nombre del equipo 1</h2><div class="fg" id="tm0"></div></div>
+    <div class="panel"><h2>Colores y nombre del equipo 2</h2><div class="fg" id="tm1"></div></div>
+  </div>
+  <div class="panel" style="margin-bottom:16px">
+    <h2>Alineaciones</h2>
+    <p class="hint" style="margin-top:0">Cada equipo juega con 6 cartas: 1 arquero, 1 defensor y 4 de campo. Los demás quedan en el banco.</p>
+    <div class="ed"><div id="lineup0"></div><div id="lineup1"></div></div>
   </div>
   <div class="panel">
     <h2>Cartas</h2>
     <div class="row" style="margin-bottom:12px" id="teamPick"></div>
     <div class="chips" id="chips"></div>
+    <label class="f" style="margin-bottom:8px">Cargar un jugador de la planilla en esta carta<input type="text" id="pSearch" autocomplete="off" placeholder="Escribí un nombre o un club"></label>
+    <div class="chips" id="pRes"></div>
     <div class="ed">
       <div class="fg" id="cardForm"></div>
       <div><div id="edPv" style="max-width:380px"></div>
-      <p class="hint">Menor número es mejor. Rango 2 a 12 (atajada de 3 a 12). El rol del arquero y del defensor es fijo: cada equipo lleva 1 arquero, 1 defensor y 4 jugadores de campo.</p></div>
+      <p class="hint">Menor número es mejor. La carta es de bronce hasta 69, de plata de 70 a 75 y de oro de 76 a 99, según la valoración. Los arqueros muestran solo la atajada.</p></div>
     </div>
   </div>
   <div class="panel" style="margin-top:16px">
@@ -235,7 +258,7 @@ textarea{min-height:120px;font-family:ui-monospace,Menlo,monospace;font-size:.78
       <button class="btn sm" id="expBtn">Exportar</button>
       <button class="btn sm ghost" id="cpBtn">Copiar</button>
       <button class="btn sm ghost" id="impBtn">Importar</button>
-      <button class="btn sm ghost" id="rstBtn">Restaurar ejemplo</button>
+      <button class="btn sm ghost" id="rstBtn">Restaurar equipos</button>
       <span id="ioMsg" class="hint" style="margin:0"></span>
     </div>
   </div>
@@ -251,7 +274,7 @@ textarea{min-height:120px;font-family:ui-monospace,Menlo,monospace;font-size:.78
     <ul>
       <li>El atacante elige un jugador de campo y tira por su <b>REG</b> (regate).</li>
       <li>Si regatea, el defensor rival tira por su <b>DEF</b>. Si no llega al número, el atacante pasa.</li>
-      <li>Si pasa, tira por su <b>ATA</b> (tiro). Si llega, patea al arco.</li>
+      <li>Si pasa, tira por su <b>TIR</b> (tiro). Si llega, patea al arco.</li>
       <li>El arquero rival tira por su <b>atajada</b>. Es gol si la suma es menor que su número. Con ese número exacto o uno más, ataja pero rebota y el delantero tiene otra chance de tiro.</li>
     </ul>
     <h3>Reglas especiales</h3>
@@ -265,7 +288,8 @@ textarea{min-height:120px;font-family:ui-monospace,Menlo,monospace;font-size:.78
       <li>Los jugadores mueven las cartas a mano: el atacante arrastra su jugador a la cancha, el rival arrastra a su defensor o a su arquero cuando le toca, y el atacante que no mete gol se arrastra a la lista de espera. Los dados se tiran apretando el botón y el resultado se confirma con Continuar.</li>
       <li>Si el defensor del contraataque falla el regate, la jugada termina. En los contraataques no hay defensor rival.</li>
       <li>Si hay empate después de los 10 turnos, el partido termina empatado.</li>
-      <li>Los jugadores y números de ejemplo son inventados. Cargá los tuyos en <b>Equipos y cartas</b>.</li>
+      <li>Rayo Amarillo, Wasp Warriors y Utopia FC usan las valoraciones de la planilla CARTINHA. Cada equipo tiene 8 jugadores y elige 6 para jugar. El equipo Personalizado se arma a gusto en <b>Equipos y cartas</b>.</li>
+      <li>Las cartas son de oro (VAL 76 a 99), plata (70 a 75) o bronce (hasta 69). La carta del arquero muestra solo su atajada (ATA).</li>
     </ul>
   </div>
 </section>
@@ -274,15 +298,17 @@ textarea{min-height:120px;font-family:ui-monospace,Menlo,monospace;font-size:.78
 <script>
 (()=>{
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const KEY='cartinha-v1';
+const KEY='cartinha-v2';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,Number.isFinite(+n)?Math.round(+n):b));
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 
 /* ---------- banderas ---------- */
 const F={
 ARG:'<rect width="30" height="20" fill="#74acdf"/><rect y="6.7" width="30" height="6.6" fill="#fff"/><circle cx="15" cy="10" r="1.7" fill="#f6b40e"/>',
 BRA:'<rect width="30" height="20" fill="#009c3b"/><path d="M15 2 27 10 15 18 3 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.2" fill="#002776"/>',
 URU:'<rect width="30" height="20" fill="#fff"/><g fill="#0038a8"><rect y="2.2" width="30" height="2.2"/><rect y="6.6" width="30" height="2.2"/><rect y="11" width="30" height="2.2"/><rect y="15.4" width="30" height="2.2"/></g><rect width="11" height="8.8" fill="#fff"/><circle cx="5.5" cy="4.4" r="2.6" fill="#fcd116"/>',
+CHI:'<rect width="30" height="20" fill="#fff"/><rect y="10" width="30" height="10" fill="#d52b1e"/><rect width="10" height="10" fill="#0039a6"/>',
 FRA:'<rect width="10" height="20" fill="#0055a4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ef4135"/>',
 ESP:'<rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/>',
 ITA:'<rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/>',
@@ -292,48 +318,81 @@ COL:'<rect width="30" height="10" fill="#fcd116"/><rect y="10" width="30" height
 POR:'<rect width="12" height="20" fill="#006600"/><rect x="12" width="18" height="20" fill="#ff0000"/><circle cx="12" cy="10" r="3.2" fill="#ffdf00"/>',
 ENG:'<rect width="30" height="20" fill="#fff"/><rect x="13" width="4" height="20" fill="#ce1124"/><rect y="8" width="30" height="4" fill="#ce1124"/>'
 };
-const FN={ARG:'Argentina',BRA:'Brasil',URU:'Uruguay',FRA:'Francia',ESP:'España',ITA:'Italia',GER:'Alemania',NED:'Países Bajos',COL:'Colombia',POR:'Portugal',ENG:'Inglaterra'};
+const FN={ARG:'Argentina',BRA:'Brasil',URU:'Uruguay',CHI:'Chile',FRA:'Francia',ESP:'España',ITA:'Italia',GER:'Alemania',NED:'Países Bajos',COL:'Colombia',POR:'Portugal',ENG:'Inglaterra'};
 const flagHTML=f=>!f?'':f.startsWith('data:')?`<img src="${f}" alt="">`:F[f]?`<svg viewBox="0 0 30 20" preserveAspectRatio="none">${F[f]}</svg>`:'';
-const crestHTML=c=>c.crest?`<img src="${c.crest}" alt="">`:'<div class="def"></div>';
+const crestHTML=c=>c.crest?`<img src="${c.crest}" alt="">`:`<svg viewBox="0 0 40 46"><path d="M3 3h34v21c0 10-8 16-17 19C11 40 3 34 3 24z" fill="#1c1c1c" stroke="#fff" stroke-width="2.4"/><text x="20" y="25" text-anchor="middle" font-family="Anton,Arial Narrow,sans-serif" font-size="12" fill="#fff">${esc((c.club||'').slice(0,4))}</text></svg>`;
 
-/* ---------- datos ---------- */
-const mk=(name,role,ata,reg,def,sav,c1,c2,flag)=>({name,role,ata,reg,def,sav,c1,c2,crest:'',flag});
-const defaults=()=>({
- comp:'COPA CARTINHA ARGENTINA | FECHA 1',purple:'#38306a',
- teams:[
-  {name:'TUBER FC',code:'TUB',s1:'#2a1a8a',s2:'#000000',cards:[
-   mk('E. MARTINEZ','ARQUERO',5,5,5,5,'#74acdf','#101010','ARG'),
-   mk('G. HERNANDEZ','DEFENSOR',9,8,5,5,'#ffc000','#000000','ARG'),
-   mk('L. MESSI','DELANTERO',5,6,10,5,'#f7b5cd','#231f20','ARG'),
-   mk('J. ALVAREZ','DELANTERO',5,6,9,5,'#cb3524','#272e61','ARG'),
-   mk('E. FERNANDEZ','MEDIOCAMPISTA',6,6,7,5,'#2a62c9','#0b1d4d','ARG'),
-   mk('R. DE PAUL','MEDIOCAMPISTA',7,6,7,5,'#cb3524','#272e61','ARG')]},
-  {name:'UTOPIA FC',code:'UTO',s1:'#8b1a1a',s2:'#ffffff',cards:[
-   mk('K. NAVAS','ARQUERO',5,5,5,5,'#e8e8e8','#7a1522','ESP'),
-   mk('S. RAMOS','DEFENSOR',8,8,6,5,'#e8e8e8','#1a2a6c','ESP'),
-   mk('K. MBAPPE','DELANTERO',4,4,11,5,'#f1c40f','#f5f5f5','FRA'),
-   mk('VINI JR.','DELANTERO',5,4,11,5,'#f1c40f','#f5f5f5','BRA'),
-   mk('J. BELLINGHAM','MEDIOCAMPISTA',6,6,7,5,'#f1c40f','#f5f5f5','ENG'),
-   mk('L. MODRIC','MEDIOCAMPISTA',7,5,8,5,'#f1c40f','#f5f5f5','POR')]}
- ]});
-const valid=s=>s&&Array.isArray(s.teams)&&s.teams.length===2&&s.teams.every(t=>t&&Array.isArray(t.cards)&&t.cards.length===6&&t.cards.every(c=>c&&typeof c.name==='string'));
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s))return s}catch(e){}return defaults()}
+/* ---------- datos: jugadores de la planilla y equipos ---------- */
+const PLAYERS=[["A. VOMBERGAR","ST",8,7,12,0,74,"ALD","ARG"],["L. SIGALI","CB",9,10,7,0,73,"ALD","ARG"],["B. CUFRÉ","LB",8,8,8,0,70,"ALD","ARG"],["L. CASTRO","CM",7,7,8,0,70,"ALD","ARG"],["L. ACOSTA","GK",0,0,0,7,70,"ALD","ARG"],["N. GAITÁN","CAM",7,8,11,0,70,"ALD","ARG"],["N. ZALAZAR","CB",11,12,8,0,70,"ALD","ARG"],["N. BREITENBRUCH","CB",9,10,8,0,69,"ALD","ARG"],["G. ENRIQUE","RB",8,11,8,0,69,"ALD","ARG"],["A. CHÁVEZ","ST",8,7,12,0,69,"ALD","ARG"],["I. CHICCO","GK",0,0,0,8,69,"ALD","ARG"],["A. LESCANO","CM",6,7,8,0,77,"AAJ","ARG"],["H. MUÑOZ","CAM",6,8,12,0,75,"AAJ","ARG"],["F. ÁLVAREZ","CB",8,12,6,0,75,"AAJ","ARG"],["N. OROZ","CM",6,8,8,0,74,"AAJ","ARG"],["B. CORTÉS","GK",0,0,0,7,74,"AAJ","ARG"],["S. PRIETO","LB",8,11,8,0,72,"AAJ","ARG"],["T. MOLINA","ST",8,7,12,0,72,"AAJ","ARG"],["E. GODOY","CB",10,12,7,0,71,"AAJ","ARG"],["K. GUTIÉRREZ","CDM",7,9,8,0,70,"AAJ","ARG"],["F. MANCUELLO","CM",7,8,10,0,69,"AAJ","ARG"],["M. GIMÉNEZ","ST",7,8,12,0,69,"AAJ","ARG"],["L. GONZÁLEZ","CM",7,9,9,0,71,"CCO","ARG"],["M. SANTOS","ST",7,7,12,0,71,"CCO","ARG"],["F. AGUILAR","CB",11,12,7,0,71,"CCO","ARG"],["A. AGUERRE","GK",0,0,0,7,70,"CCO","ARG"],["L. SEQUEIRA","ST",8,8,12,0,69,"CCO","ARG"],["A. MACIEL","CB",11,12,7,0,69,"CCO","ARG"],["H. TIJANOVICH","LM",8,8,12,0,68,"CCO","ARG"],["D. CÁCERES","LB",8,12,8,0,68,"CCO","ARG"],["F. MANSILLA","CB",10,12,7,0,68,"CCO","ARG"],["M. IACOBELLIS","RM",8,8,11,0,67,"CCO","ARG"],["M. VERA","CDM",9,11,8,0,67,"CCO","ARG"],["A. CABRERA","CM",8,8,8,0,71,"ERC","ARG"],["L. BRUERA","GK",0,0,0,8,69,"ERC","ARG"],["G. MAFFINI","CB",11,12,7,0,69,"ERC","ARG"],["G. ALANÍS","LM",8,9,10,0,68,"ERC","ARG"],["S. ROSANÉ","CM",9,10,8,0,68,"ERC","ARG"],["F. COBOS","LB",8,11,8,0,68,"ERC","ARG"],["R. LOZANO","RB",8,10,9,0,67,"ERC","ARG"],["S. OJEDA","CB",12,12,8,0,67,"ERC","ARG"],["T. GONZÁLEZ","CM",7,10,10,0,66,"ERC","ARG"],["J. GARRO","RM",8,9,12,0,66,"ERC","ARG"],["M. DÍAZ","RB",9,12,9,0,65,"ERC","ARG"],["L. DÍAZ","ST",8,6,12,0,74,"ATU","ARG"],["J. RODRÍGUEZ","CB",8,12,7,0,73,"ATU","ARG"],["M. BENÍTEZ","CAM",7,8,11,0,72,"ATU","ARG"],["G. SUSO","CB",11,11,7,0,72,"ATU","ARG"],["L. DI PLÁCIDO","RB",7,9,8,0,71,"ATU","ARG"],["K. ORTIZ","CM",7,9,8,0,71,"ATU","ARG"],["R. TESURI","RM",7,8,12,0,71,"ATU","ARG"],["C. FERREIRA","CB",10,12,7,0,70,"ATU","ARG"],["R. RODRÍGUEZ","RM",8,8,12,0,69,"ATU","ARG"],["L. INGOLOTTI","GK",0,0,0,8,69,"ATU","ARG"],["J. FERNÁNDEZ","CDM",8,10,8,0,68,"ATU","ARG"],["D. RODRÍGUEZ","GK",0,0,0,7,73,"BAN","ARG"],["S. GARCÍA","RB",7,8,8,0,70,"BAN","ARG"],["N. MERIANO","CB",10,12,7,0,70,"BAN","ARG"],["N. PAZ","CB",10,12,8,0,70,"BAN","ARG"],["I. ABRAHAM","LB",8,10,8,0,69,"BAN","ARG"],["D. ZALAZAR","RW",8,8,12,0,68,"BAN","ARG"],["B. SEPÚLVEDA","ST",8,7,12,0,68,"BAN","ARG"],["L. RÍOS","CM",8,9,8,0,67,"BAN","ARG"],["T. ADORYÁN","LM",7,8,10,0,67,"BAN","ARG"],["G. SANTILLI","GK",0,0,0,8,67,"BAN","ARG"],["A. MACHADO","ST",8,8,12,0,67,"BAN","ARG"],["R. INSÚA","LB",8,9,8,0,72,"BAR","ARG"],["I. TAPIA","CM",7,7,10,0,71,"BAR","ARG"],["J. ESPÍNOLA","GK",0,0,0,7,71,"BAR","ARG"],["G. MORALES","ST",8,8,12,0,70,"BAR","ARG"],["Y. RAK","CB",10,12,7,0,70,"BAR","ARG"],["F. BRUERA","ST",9,7,12,0,70,"BAR","ARG"],["D. MARTÍNEZ","RB",7,9,8,0,69,"BAR","ARG"],["N. BRIASCO","LW",8,8,12,0,69,"BAR","ARG"],["E. ROLÓN","CM",7,10,8,0,69,"BAR","ARG"],["G. MARONI","CAM",6,10,12,0,69,"BAR","ARG"],["D. MILOC","CDM",8,11,8,0,69,"BAR","ARG"],["L. ZELARAYÁN","CAM",5,6,12,0,80,"BEL","ARG"],["N. FERNÁNDEZ","ST",6,6,12,0,77,"BEL","ARG"],["F. VÁZQUEZ","CAM",7,6,9,0,75,"BEL","ARG"],["E. RIGONI","RM",7,8,11,0,74,"BEL","ARG"],["T. CARDOZO","GK",0,0,0,7,74,"BEL","ARG"],["L. MORALES","CB",9,12,6,0,74,"BEL","ARG"],["L. PASSERINI","ST",8,6,12,0,74,"BEL","ARG"],["L. LÓPEZ","CB",10,12,7,0,73,"BEL","ARG"],["F. METILLI","CM",7,8,10,0,72,"BEL","ARG"],["A. SÁNCHEZ","CDM",8,10,8,0,72,"BEL","ARG"],["A. MALDONADO","CB",11,12,7,0,72,"BEL","ARG"],["L. PAREDES","CM",6,7,7,0,81,"BOC","ARG"],["S. ASCACÍBAR","CDM",6,7,7,0,77,"BOC","ARG"],["S. VILLA","ST",6,6,12,0,77,"BOC","ARG"],["L. BLANCO","LB",7,10,8,0,76,"BOC","ARG"],["L. LOZANO","RB",8,9,7,0,76,"BOC","ARG"],["Á. MONTERO","GK",0,0,0,6,76,"BOC","ARG"],["M. MERENTIEL","ST",7,6,12,0,76,"BOC","URU"],["E. ZEBALLOS","LW",5,8,12,0,76,"BOC","ARG"],["L. DI LOLLO","CB",11,12,6,0,76,"BOC","ARG"],["A. MARCHESÍN","GK",0,0,0,6,75,"BOC","ARG"],["A. BAREIRO","ST",7,6,12,0,75,"BOC","ARG"],["A. LUNA","CAM",7,7,11,0,75,"INS","ARG"],["G. CERATO","RB",8,8,8,0,71,"INS","ARG"],["D. SOSA","LB",8,10,8,0,70,"INS","ARG"],["J. GALVÁN","CB",8,9,8,0,70,"INS","ARG"],["M. LEDESMA","GK",0,0,0,7,70,"INS","ARG"],["J. CÓRDOBA","RW",7,8,11,0,70,"INS","ARG"],["H. DE LA FUENTE","RB",7,9,8,0,69,"INS","ARG"],["M. TISSERA","ST",8,7,12,0,69,"INS","ARG"],["J. MÉNDEZ","CM",8,9,8,0,68,"INS","ARG"],["F. MOYANO","CM",7,10,8,0,68,"INS","ARG"],["F. ALARCÓN","CB",12,12,8,0,68,"INS","ARG"],["M. VARGAS","LM",5,7,12,0,78,"GME","ARG"],["U. SÁNCHEZ","RM",7,8,9,0,72,"GME","ARG"],["E. MUÑOZ","CB",10,12,7,0,72,"GME","ARG"],["C. RIGAMONTI","GK",0,0,0,7,71,"GME","ARG"],["F. LENCIONI","LM",7,9,12,0,70,"GME","ARG"],["S. RODRÍGUEZ","ST",7,7,12,0,69,"GME","ARG"],["T. O'CONNOR","CM",7,10,10,0,69,"GME","ARG"],["T. ORTÍZ","CAM",7,9,9,0,67,"GME","ARG"],["I. SABATINI","RW",8,10,12,0,67,"GME","ARG"],["B. ARMOA","RM",8,9,12,0,67,"GME","ARG"],["I. CORTEZ","RB",9,12,8,0,67,"GME","ARG"],["É. BANEGA","CM",6,7,7,0,76,"DYJ","ARG"],["A. MOLINAS","CM",6,7,10,0,74,"DYJ","ARG"],["D. MARTÍNEZ","CB",8,10,7,0,73,"DYJ","ARG"],["M. BORGOGNO","GK",0,0,0,7,73,"DYJ","ARG"],["D. BLANCO","LM",7,8,8,0,71,"DYJ","ARG"],["D. FERNÁNDEZ","CB",9,12,8,0,71,"DYJ","ARG"],["J. LÓPEZ","CDM",7,10,8,0,70,"DYJ","ARG"],["J. GUTIÉRREZ","LM",7,8,12,0,70,"DYJ","ARG"],["D. BARBONA","CAM",7,8,12,0,70,"DYJ","ARG"],["L. AMADÉ","GK",0,0,0,8,69,"DYJ","ARG"],["L. FERNÁNDEZ","ST",8,8,12,0,68,"DYJ","ARG"],["I. ARCE","GK",0,0,0,7,74,"RIE","ARG"],["C. QUINTANA","CB",10,12,7,0,73,"RIE","ARG"],["M. CÉLIZ","CM",8,9,9,0,68,"RIE","ARG"],["A. DÍAZ","ST",8,8,12,0,68,"RIE","ARG"],["B. SÁNCHEZ","LM",7,8,12,0,68,"RIE","ARG"],["J. GOITIA","CM",8,10,8,0,67,"RIE","ARG"],["N. WATSON","CDM",8,11,8,0,67,"RIE","ARG"],["N. BENEGAS","ST",8,8,12,0,67,"RIE","ARG"],["P. MONJE","CM",8,10,8,0,66,"RIE","ARG"],["A. ALONSO","CM",8,8,10,0,66,"RIE","ARG"],["M. GARCÍA","CDM",9,11,9,0,66,"RIE","ARG"],["F. MUSLERA","GK",0,0,0,6,78,"EST","ARG"],["T. PALACIOS","RM",6,7,11,0,76,"EST","ARG"],["G. CARRILLO","ST",7,6,11,0,76,"EST","ARG"],["G. NEVES","CDM",7,8,7,0,75,"EST","ARG"],["L. PIREZ","CB",8,10,7,0,75,"EST","ARG"],["E. MANCUSO","RB",7,8,8,0,74,"EST","ARG"],["G. BENEDETTI","LB",7,9,7,0,74,"EST","ARG"],["E. PIOVI","CDM",7,8,8,0,74,"EST","ARG"],["E. CETRÉ","LM",6,7,12,0,74,"EST","ARG"],["S. NÚÑEZ","CB",10,12,7,0,74,"EST","ARG"],["A. CASTRO","CM",7,7,8,0,73,"EST","ARG"],["N. INSFRÁN","GK",0,0,0,7,74,"GLP","ARG"],["I. FERNÁNDEZ","CM",7,7,8,0,73,"GLP","ARG"],["E. MARTÍNEZ","CB",10,12,7,0,72,"GLP","ARG"],["P. TORREJÓN","LB",8,11,8,0,71,"GLP","ARG"],["G. CONTI","CB",11,12,7,0,71,"GLP","ARG"],["H. CASTILLO","GK",0,0,0,7,70,"GLP","ARG"],["M. MELLUSO","LB",7,11,9,0,70,"GLP","ARG"],["I. MIRAMÓN","CDM",8,10,8,0,68,"GLP","ARG"],["R. GIAMPAOLI","CB",9,12,8,0,68,"GLP","ARG"],["N. SCHELOTTO","CAM",8,7,10,0,67,"GLP","ARG"],["L. JANSON","LW",8,8,12,0,67,"GLP","ARG"],["H. GALÍNDEZ","GK",0,0,0,7,74,"HUR","ARG"],["Ó. ROMERO","CAM",6,8,8,0,73,"HUR","ARG"],["M. NERVO","CB",10,12,7,0,73,"HUR","ARG"],["F. WALLER","LM",7,8,8,0,72,"HUR","ARG"],["L. GIL","CDM",8,8,8,0,72,"HUR","ARG"],["F. PEREYRA","CB",10,12,7,0,72,"HUR","ARG"],["S. MEZA","GK",0,0,0,7,71,"HUR","ARG"],["L. BLONDEL","RB",8,9,8,0,70,"HUR","ARG"],["F. VERA","RB",7,12,9,0,70,"HUR","ARG"],["A. MARTÍNEZ","LW",7,8,12,0,70,"HUR","ARG"],["R. CEDRÉS","CDM",8,10,8,0,70,"HUR","ARG"],["A. ARCE","ST",7,6,12,0,76,"IRI","ARG"],["M. SALAS","ST",6,7,10,0,75,"IRI","ARG"],["J. FLORENTÍN","CDM",8,8,8,0,73,"IRI","ARG"],["S. STUDER","CB",9,12,7,0,73,"IRI","ARG"],["L. GÓMEZ","LB",7,9,8,0,72,"IRI","ARG"],["F. SARTORI","ST",8,8,12,0,71,"IRI","ARG"],["L. BUCCA","CAM",7,8,8,0,70,"IRI","ARG"],["E. BONIFACIO","RB",7,9,8,0,70,"IRI","ARG"],["T. BOTTARI","CDM",8,11,8,0,70,"IRI","ARG"],["I. VILLALBA","CB",10,12,8,0,70,"IRI","ARG"],["A. VIGO","RB",7,10,9,0,69,"IRI","ARG"],["G. ÁVALOS","ST",7,6,11,0,76,"IND","ARG"],["R. REY","GK",0,0,0,6,75,"IND","ARG"],["S. MONTIEL","RM",6,7,8,0,74,"IND","ARG"],["K. LOMÓNACO","CB",7,11,7,0,74,"IND","ARG"],["M. MEZA","CM",6,7,8,0,73,"IND","ARG"],["L. GODOY","RB",7,10,8,0,73,"IND","ARG"],["C. ÁVILA","ST",7,7,10,0,73,"IND","ARG"],["S. ARIAS","RB",7,10,7,0,73,"IND","ARG"],["I. MARCONE","CDM",8,8,7,0,73,"IND","ARG"],["S. MELE","GK",0,0,0,7,72,"IND","ARG"],["M. ABALDO","LM",7,8,11,0,72,"IND","URU"],["M. MORENO","CAM",5,7,10,0,78,"LAN","ARG"],["N. LOSADA","GK",0,0,0,6,76,"LAN","ARG"],["R. CARRERA","LM",7,7,8,0,75,"LAN","ARG"],["E. SALVIO","RM",6,7,10,0,74,"LAN","ARG"],["S. MARCICH","LB",7,10,7,0,74,"LAN","ARG"],["C. IZQUIERDOZ","CB",10,9,7,0,74,"LAN","ARG"],["F. PETROLI","GK",0,0,0,7,73,"LAN","ARG"],["A. CARDOZO","CDM",7,10,8,0,72,"LAN","ARG"],["J. CANALE","CB",10,12,7,0,72,"LAN","ARG"],["M. SEPÚLVEDA","RM",8,8,8,0,70,"LAN","ARG"],["F. BIAFORE","CDM",8,9,7,0,70,"LAN","ARG"],["G. ARIAS","GK",0,0,0,7,73,"NOB","CHI"],["M. CÓCCARO","ST",8,7,12,0,70,"NOB","ARG"],["F. ESCOBAR","LB",8,11,8,0,69,"NOB","ARG"],["W. MAZZANTTI","RM",7,8,12,0,69,"NOB","ARG"],["L. GIANNETTI","CB",10,12,7,0,69,"NOB","ARG"],["M. GARCÍA","LM",7,8,12,0,69,"NOB","ARG"],["S. SALCEDO","CB",10,12,8,0,69,"NOB","ARG"],["L. CARRIZO","CB",8,12,8,0,68,"NOB","ARG"],["L. REGIARDO","CDM",8,10,8,0,68,"NOB","ARG"],["I. RAMÍREZ","ST",8,8,12,0,68,"NOB","ARG"],["A. SOÑORA","CM",7,8,9,0,67,"NOB","ARG"],["N. LÓPEZ","ST",6,5,12,0,74,"PLA","ARG"],["I. VÁZQUEZ","CB",10,10,6,0,74,"PLA","ARG"],["G. TOGNI","LM",7,7,8,0,73,"PLA","ARG"],["J. COZZANI","GK",0,0,0,7,73,"PLA","ARG"],["V. CUESTA","CB",9,11,7,0,73,"PLA","ARG"],["F. ZAPIOLA","LM",7,9,9,0,71,"PLA","ARG"],["A. LAGOS","RB",7,10,8,0,70,"PLA","ARG"],["G. MAINERO","RM",7,8,11,0,70,"PLA","ARG"],["I. GÓMEZ","CM",7,9,8,0,70,"PLA","ARG"],["M. AMARFIL","CM",7,9,8,0,70,"PLA","ARG"],["L. HEREDIA","ST",7,7,12,0,70,"PLA","ARG"],["A. MARTÍNEZ","ST",7,6,12,0,77,"RAC","ARG"],["G. MARTIRENA","RM",7,7,7,0,76,"RAC","ARG"],["G. LÓDICO","CM",5,8,9,0,75,"RAC","ARG"],["F. CAMBESES","GK",0,0,0,6,75,"RAC","ARG"],["P. ESPINO","LB",8,8,8,0,74,"RAC","ARG"],["L. DÍAZ","ST",7,6,12,0,74,"RAC","ARG"],["M. DI CESARE","CB",10,12,7,0,74,"RAC","ARG"],["S. SOLARI","RW",7,7,12,0,73,"RAC","ARG"],["T. CONECHNY","LM",6,7,12,0,73,"RAC","ARG"],["M. ROJO","CB",8,9,7,0,73,"RAC","ARG"],["M. ZARACHO","CM",6,8,8,0,72,"RAC","ARG"],["M. ARAMBARRI","CM",6,6,5,0,80,"RIV","ARG"],["A. MORENO","CDM",6,8,6,0,78,"RIV","ARG"],["Á. CORREA","CAM",5,6,10,0,78,"RIV","ARG"],["T. ALMADA","CAM",5,6,10,0,78,"RIV","ARG"],["N. OTAMENDI","CB",9,10,6,0,78,"RIV","ARG"],["G. MONTIEL","RB",7,7,7,0,77,"RIV","ARG"],["M. ACUÑA","LB",5,7,8,0,76,"RIV","ARG"],["L. QUARTA","CB",7,8,6,0,76,"RIV","ARG"],["T. GALVÁN","CAM",6,8,8,0,76,"RIV","ARG"],["S. DRIUSSI","ST",6,7,11,0,76,"RIV","ARG"],["R. BORRÉ","ST",6,6,11,0,75,"RIV","ARG"],["Á. DI MARÍA","RW",5,5,12,0,82,"ROS","ARG"],["J. CAMPAZ","LM",6,7,12,0,76,"ROS","ARG"],["C. LEDESMA","GK",0,0,0,6,75,"ROS","ARG"],["F. IBARRA","CDM",8,10,7,0,75,"ROS","ARG"],["F. MALLO","CB",11,12,7,0,74,"ROS","ARG"],["P. FERNÁNDEZ","CM",7,8,8,0,73,"ROS","ARG"],["A. SÁNDEZ","LB",8,12,7,0,73,"ROS","ARG"],["V. PIZARRO","CDM",7,10,8,0,73,"ROS","ARG"],["F. NAVARRO","CDM",7,12,7,0,73,"ROS","ARG"],["E. COPETTI","ST",7,7,11,0,72,"ROS","ARG"],["G. ÁVILA","CB",8,11,7,0,72,"ROS","ARG"],["G. HERNÁNDEZ","CB",9,12,6,0,74,"SLO","ARG"],["N. TRIPICHIO","CDM",7,10,7,0,73,"SLO","ARG"],["G. ABREGO","CM",7,9,8,0,72,"SLO","ARG"],["M. RÍO","CM",8,8,8,0,72,"SLO","ARG"],["A. CUELLO","ST",7,7,12,0,72,"SLO","ARG"],["O. GILL","GK",0,0,0,7,72,"SLO","ARG"],["N. BARRIOS","LW",6,8,12,0,72,"SLO","ARG"],["D. HERAZO","ST",8,6,12,0,71,"SLO","ARG"],["R. AUZMENDI","ST",8,8,10,0,70,"SLO","ARG"],["J. DEVECCHI","GK",0,0,0,7,70,"SLO","ARG"],["E. CERUTTI","RM",7,9,12,0,70,"SLO","ARG"],["C. ZABALA","CM",8,10,8,0,71,"SAR","ARG"],["M. MARTÍNEZ","CM",8,9,8,0,71,"SAR","ARG"],["J. MARABEL","ST",8,6,12,0,71,"SAR","ARG"],["J. INSAURRALDE","CB",10,10,8,0,70,"SAR","ARG"],["C. VILLALBA","CM",8,8,8,0,69,"SAR","ARG"],["I. ARBOLEDA","GK",0,0,0,8,69,"SAR","ARG"],["G. GONZÁLEZ","LM",8,8,12,0,69,"SAR","ARG"],["M. GARCÍA","CDM",8,8,8,0,69,"SAR","ARG"],["R. ORIHUELA","CB",8,12,8,0,69,"SAR","ARG"],["L. SUÁREZ","CB",10,12,7,0,69,"SAR","ARG"],["N. PASQUINI","LB",9,9,8,0,68,"SAR","ARG"],["F. FATTORI","CDM",7,10,7,0,77,"TAL","ARG"],["F. CRISTALDO","CAM",6,7,8,0,76,"TAL","ARG"],["E. UNSAIN","GK",0,0,0,6,75,"TAL","ARG"],["D. VALOYES","RM",7,8,11,0,74,"TAL","ARG"],["M. GALARZA","CDM",7,10,8,0,74,"TAL","ARG"],["M. CATALÁN","CB",8,10,7,0,73,"TAL","ARG"],["G. BÁEZ","LB",8,10,8,0,72,"TAL","ARG"],["A. ÁLVAREZ","ST",7,7,12,0,71,"TAL","ARG"],["J. SFORZA","CM",8,9,8,0,70,"TAL","ARG"],["B. BARTICCIOTTO","ST",7,8,12,0,70,"TAL","ARG"],["A. SCHOTT","RB",8,11,8,0,69,"TAL","ARG"],["G. MARTÍNEZ","CAM",6,7,12,0,73,"TIG","ARG"],["J. ELÍAS","CM",7,8,8,0,71,"TIG","ARG"],["I. SUBIABRE","LM",6,8,12,0,71,"TIG","ARG"],["J. LASO","CB",9,12,8,0,71,"TIG","ARG"],["J. SARALEGUI","RM",7,8,9,0,70,"TIG","ARG"],["B. LEYES","CDM",8,10,8,0,70,"TIG","ARG"],["M. MÉNDEZ","ST",8,7,12,0,70,"TIG","ARG"],["F. ZENOBIO","GK",0,0,0,7,70,"TIG","ARG"],["I. RUSSO","ST",8,8,12,0,70,"TIG","ARG"],["N. BANEGAS","LB",9,12,8,0,69,"TIG","ARG"],["S. GONZÁLEZ","CM",8,10,8,0,68,"TIG","ARG"],["V. MALCORRA","CM",6,7,8,0,75,"UNI","ARG"],["J. PALACIOS","RM",7,9,10,0,73,"UNI","ARG"],["C. TARRAGONA","ST",7,6,12,0,73,"UNI","ARG"],["J. PINTADO","RB",7,11,8,0,72,"UNI","ARG"],["M. MANSILLA","GK",0,0,0,7,72,"UNI","ARG"],["L. VARGAS","RB",8,12,8,0,71,"UNI","ARG"],["M. DIALE","CM",7,8,9,0,70,"UNI","ARG"],["F. FRAGAPANE","LM",7,8,12,0,69,"UNI","ARG"],["M. RODRÍGUEZ","CB",10,12,7,0,69,"UNI","ARG"],["M. ESTIGARRIBIA","ST",8,8,12,0,69,"UNI","ARG"],["A. SOLARI","RM",8,9,9,0,68,"UNI","ARG"],["M. LANZINI","CAM",6,7,10,0,76,"VEL","ARG"],["E. GÓMEZ","LB",6,8,8,0,75,"VEL","ARG"],["T. MARCHIORI","GK",0,0,0,6,75,"VEL","ARG"],["E. MAMMANA","CB",7,11,6,0,75,"VEL","ARG"],["C. BAEZA","CDM",6,8,7,0,74,"VEL","ARG"],["D. VALDÉS","CAM",6,7,10,0,74,"VEL","ARG"],["J. GARCÍA","RB",7,11,8,0,74,"VEL","ARG"],["R. ALIENDRO","CM",6,7,8,0,73,"VEL","ARG"],["L. ROBERTONE","CM",7,7,7,0,73,"VEL","ARG"],["M. PELLEGRINI","RM",7,7,10,0,73,"VEL","ARG"],["L. MAGALLÁN","CB",9,12,7,0,73,"VEL","ARG"]];
+const PRESETS={"rayo":{"name":"RAYO AMARILLO","code":"RAY","s1":"#ffd400","s2":"#ffffff","p":[124,203,248,197,0,94,7,297]},"wasp":{"name":"WASP WARRIORS","code":"WAS","s1":"#ffd400","s2":"#000000","p":[209,240,153,302,193,145,68,217]},"utopia":{"name":"UTOPIA FC","code":"UTO","s1":"#c0281e","s2":"#ffffff","p":[255,112,301,48,295,8,78,40]}};
+
+const POSLIST=['GK','CB','LB','RB','CDM','CM','CAM','LM','RM','LW','RW','ST'];
+const tierOf=v=>v>=76?'oro':v>=70?'plata':'bronce';
+const mkCard=p=>({name:p[0],pos:p[1],reg:p[2],ata:p[3],def:p[4],sav:p[5],val:p[6],club:p[7],flag:p[8]||'ARG',crest:''});
+function autoRoles(R){
+ const roles=R.map(()=>'bench'),idx=R.map((c,i)=>i);
+ const gks=idx.filter(i=>R[i].pos==='GK').sort((a,b)=>R[a].sav-R[b].sav);
+ if(gks.length)roles[gks[0]]='gk';
+ const f=idx.filter(i=>R[i].pos!=='GK');
+ const d=f.slice().sort((a,b)=>R[a].def-R[b].def||(R[a].pos==='CB'?-1:1))[0];
+ if(d!=null)roles[d]='def';
+ f.filter(i=>i!==d).sort((a,b)=>(R[a].reg+R[a].ata)-(R[b].reg+R[b].ata)).slice(0,4).forEach(i=>roles[i]='field');
+ return roles;
+}
+const lineupOK=t=>{const c=k=>t.roles.filter(x=>x===k).length;return c('gk')===1&&c('def')===1&&c('field')===4};
+function syncCards(t){
+ const R=t.roster,r=t.roles,gi=r.indexOf('gk'),di=r.indexOf('def');
+ const fi=r.map((x,i)=>x==='field'?i:-1).filter(i=>i>=0);
+ while(fi.length<4)fi.push(0);
+ t.cards=[R[gi<0?0:gi],R[di<0?0:di],...fi.slice(0,4).map(i=>R[i])];
+ return lineupOK(t);
+}
+function mkTeam(key){
+ let t;
+ if(key==='custom'){
+  const ph=(n,pos,r,a,d,s)=>({name:n,pos,reg:r,ata:a,def:d,sav:s,val:65,club:'',flag:'ARG',crest:''});
+  t={name:'MI EQUIPO',code:'MIO',s1:'#2a6fdb',s2:'#ffffff',roster:[ph('ARQUERO','GK',0,0,0,8),ph('DEFENSOR','CB',9,9,7,0),ph('JUGADOR 1','CM',8,8,9,0),ph('JUGADOR 2','CM',8,8,9,0),ph('JUGADOR 3','ST',8,8,10,0),ph('JUGADOR 4','ST',8,8,10,0)]};
+ }else{
+  const P=PRESETS[key];
+  t={name:P.name,code:P.code,s1:P.s1,s2:P.s2,roster:P.p.map(i=>mkCard(PLAYERS[i]))};
+ }
+ t.roles=autoRoles(t.roster);syncCards(t);return t;
+}
+const cloneTeam=t=>{const c=JSON.parse(JSON.stringify(t,(k,v)=>k==='cards'?undefined:v));syncCards(c);return c};
+const defaults=()=>({comp:'COPA CARTINHA ARGENTINA | FECHA 1',purple:'#38306a',sel:['rayo','utopia'],cust:[null,null],teams:[mkTeam('rayo'),mkTeam('utopia')]});
+const validTeam=t=>t&&Array.isArray(t.roster)&&t.roster.length>=6&&Array.isArray(t.roles)&&t.roles.length===t.roster.length&&t.roster.every(c=>c&&typeof c.name==='string'&&typeof c.val==='number');
+const valid=s=>s&&Array.isArray(s.teams)&&s.teams.length===2&&s.teams.every(validTeam)&&Array.isArray(s.sel)&&Array.isArray(s.cust);
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s)){s.teams.forEach(syncCards);return s}}catch(e){}return defaults()}
 let D=load();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
-const kindOf=c=>c.role==='ARQUERO'?'gk':c.role==='DEFENSOR'?'def':'att';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D,(k,v)=>k==='cards'?undefined:v))}catch(e){}};
 
 /* ---------- carta ---------- */
+const BGS={};
+function bgSVG(tier){
+ if(BGS[tier])return BGS[tier];
+ const [L,M,K]={bronce:['#7b6233','#563a08','#472f01'],plata:['#7d7d7d','#595959','#4b4b4b'],oro:['#daa540','#ca8c18','#a56e0a']}[tier];
+ const s=395/428,parts=[[0,133,L],[133,162,M],[162,190,K],[190,223,M],[223,355,K],[355,385,M],[385,413,L],[413,439,M]];
+ let o=`<rect width="655" height="471" fill="${M}"/>`;
+ for(let k=-1;k<3;k++)for(const [a,b,col] of parts){
+  if(col===M)continue;
+  const x0=84+k*439+a,x1=84+k*439+b,f=n=>n.toFixed(1);
+  o+=`<polygon points="${f(x0+s*12)},0 ${f(x1+s*12)},0 ${f(x1-s*459)},471 ${f(x0-s*459)},471" fill="${col}"/>`;
+ }
+ return BGS[tier]=`<svg class="bg" viewBox="0 0 655 471" preserveAspectRatio="none">${o}</svg>`;
+}
+const LOGO='<svg viewBox="0 0 50 52"><g fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M9 14 24 4l17 8" /><path d="M7 18 25 9l18 7"/></g><rect x="5" y="20" width="40" height="28" rx="4" fill="#f4f1ea"/><text x="25" y="32" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="7.4" fill="#5b4a2c">COPA</text><text x="25" y="41" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="7.4" fill="#5b4a2c">CARTINHA</text></svg>';
 function cardHTML(c){
- const k=kindOf(c), fs=Math.min(11.5,112/Math.max(String(c.name).length,7));
- const st=k==='gk'
-  ?`<div class="gkst"><b>ATAJADA</b><i>${c.sav}</i></div>`
-  :`<div class="st a" style="left:24%;top:34%"><b>ATA</b><span>${c.ata}</span></div><div class="st" style="left:57%;top:34%"><b>REG</b><span>${c.reg}</span></div><div class="st" style="left:24%;top:58%"><b>DEF</b><span>${c.def}</span></div>`;
- return `<div class="card" style="--c1:${c.c1};--c2:${c.c2}"><div class="nm" style="font-size:${fs}cqw">${esc(c.name)}</div>${st}<div class="pos">${esc(c.role)}</div><div class="logo"><span>COPA<br>CARTINHA</span></div><div class="crest">${crestHTML(c)}</div><div class="flag">${flagHTML(c.flag)}</div></div>`;
+ const tier=tierOf(c.val),gk=c.pos==='GK',n=Math.max(4,String(c.name).length);
+ const fs=Math.min(11.4,78/(0.47*n)),v=x=>x?x:'-';
+ const rows=gk?[['ATA',c.sav,56.5]]:[['REG',c.reg,44],['TIR',c.ata,56.5],['DEF',c.def,69]];
+ return `<div class="card t-${tier}">${bgSVG(tier)}<div class="nm" style="font-size:${fs}cqw">${esc(c.name)}</div>`+
+  rows.map(r=>`<div class="rw" style="top:${r[2]}%"><span class="lb">${r[0]}</span><i class="br"></i><span class="vl">${v(r[1])}</span></div>`).join('')+
+  `<div class="circ"><span>${c.val||'-'}</span></div><div class="cr">${crestHTML(c)}</div><div class="fl">${flagHTML(c.flag)}</div><div class="ps">${esc(c.pos)}</div><div class="ct">COPA CARTINHA</div><div class="lg">${LOGO}</div></div>`;
 }
 
 /* ---------- estado de partida ---------- */
 let G=null;
-function fresh(){const p=G;return{id:(p?p.id:0)+1,phase:'setup',turn:1,side:0,score:[0,0],mode:p?p.mode:['H','H'],auto:p?p.auto:false,wait:[[],[]],on:[{gk:false,pl:null},{gk:false,pl:null}],pick:null,att:null,log:[]}}
+function fresh(){const p=G;return{id:(p?p.id:0)+1,phase:'setup',turn:1,side:0,score:[0,0],mode:p?p.mode:['H','H'],auto:false,wait:[[],[]],on:[{gk:false,pl:null},{gk:false,pl:null}],pick:null,att:null,log:[]}}
 G=fresh();
 
 /* ---------- tablero ---------- */
@@ -364,7 +423,6 @@ function renderBoard(){
  $('#score').textContent=G.score[0]+' - '+G.score[1];
  $('#comp').textContent=D.comp;
  $('#lblA').textContent=T[0].name;$('#lblB').textContent=T[1].name;
- $('#mA').textContent=T[0].name;$('#mB').textContent=T[1].name;
  for(let t=0;t<2;t++){
   const on=G.on[t],w=G.wait[t];
   for(const n of [1,2]){const e=w.find(x=>Math.min(x.left,2)===n);put(el[`f${t}w${n}`],t,e?e.i:null,n)}
@@ -381,9 +439,16 @@ function renderBoard(){
 function flashSlot(t){const s=el[`f${t}pl`];s.classList.remove('flash');void s.offsetWidth;s.classList.add('flash')}
 function showPv(t,i){const c=D.teams[t].cards[i];if(c)$('#pv').innerHTML=cardHTML(c)}
 
-/* ---------- editor ---------- */
+/* ---------- menú de equipos y editor ---------- */
 const ed={t:0,i:0};
-const ROLES_ATT=['MEDIOCAMPISTA','DELANTERO'];
+const SELKEYS=['rayo','wasp','utopia','custom'];
+function selectTeam(side,key){
+ if(D.sel[side]==='custom')D.cust[side]=cloneTeam(D.teams[side]);
+ D.sel[side]=key;
+ D.teams[side]=key==='custom'?(D.cust[side]?cloneTeam(D.cust[side]):mkTeam('custom')):mkTeam(key);
+ if(ed.t===side)ed.i=0;
+ save();renderBoard();syncTeamForms();renderLineups();renderChips();renderCardForm();refreshStart();
+}
 function buildTeamForms(){
  for(let t=0;t<2;t++){
   $('#tm'+t).innerHTML=`<label class="f wide">Nombre<input type="text" maxlength="24" data-tm="${t}" data-k="name"></label>
@@ -396,65 +461,91 @@ function buildTeamForms(){
 function syncTeamForms(){
  for(let t=0;t<2;t++)for(const k of ['name','code','s1','s2'])$(`[data-tm="${t}"][data-k="${k}"]`).value=D.teams[t][k];
  $('#e-comp').value=D.comp;$('#e-purple').value=D.purple;
+ $('#teamSelA').value=D.sel[0];$('#teamSelB').value=D.sel[1];
  $$('[data-et]').forEach(b=>{const t=+b.dataset.et;b.textContent=D.teams[t].name;b.setAttribute('aria-pressed',ed.t===t)});
 }
+const ROLEOPT={gk:'Arquero',def:'Defensor',field:'Campo',bench:'Banco'};
+function renderLineups(){
+ for(let t=0;t<2;t++){
+  const T=D.teams[t],ok=lineupOK(T);
+  $('#lineup'+t).innerHTML=`<h3>${esc(T.name)}</h3><div class="lu">`+T.roster.map((c,i)=>{
+   const opts=(c.pos==='GK'?['gk','bench']:['def','field','bench']).map(k=>`<option value="${k}" ${T.roles[i]===k?'selected':''}>${ROLEOPT[k]}</option>`).join('');
+   return `<div class="lr tier-${tierOf(c.val)}"><span class="ln">${esc(c.name)}</span><span class="lp">${esc(c.pos)}</span><span class="lv">${c.val}</span><select data-role="${t}:${i}" aria-label="Rol de ${esc(c.name)}">${opts}</select></div>`;
+  }).join('')+`</div><p class="lm ${ok?'good':'bad'}">${ok?'Alineación lista: 1 arquero, 1 defensor y 4 de campo.':'Elegí 1 arquero, 1 defensor y 4 jugadores de campo.'}</p>`;
+ }
+}
 function renderChips(){
- $('#chips').innerHTML=D.teams[ed.t].cards.map((c,i)=>`<button class="chip" data-ec="${i}" aria-pressed="${ed.i===i}">${esc(c.name||'—')}</button>`).join('');
+ $('#chips').innerHTML=D.teams[ed.t].roster.map((c,i)=>`<button class="chip tier-${tierOf(c.val)}" data-ec="${i}" aria-pressed="${ed.i===i}">${esc(c.name||'—')}</button>`).join('');
 }
 function renderCardForm(){
- const c=D.teams[ed.t].cards[ed.i],k=kindOf(c);
- const roleSel=k==='gk'?`<select disabled><option>ARQUERO</option></select>`:k==='def'?`<select disabled><option>DEFENSOR</option></select>`
-  :`<select data-c="role">${ROLES_ATT.map(r=>`<option ${r===c.role?'selected':''}>${r}</option>`).join('')}</select>`;
- const stats=k==='gk'
-  ?`<label class="f">Atajada<input type="number" min="3" max="12" data-c="sav" value="${c.sav}"></label><span></span>`
-  :`<label class="f">ATA (tiro)<input type="number" min="2" max="12" data-c="ata" value="${c.ata}"></label>
-    <label class="f">REG (regate)<input type="number" min="2" max="12" data-c="reg" value="${c.reg}"></label>
-    <label class="f">DEF (defensa)<input type="number" min="2" max="12" data-c="def" value="${c.def}"></label><span></span>`;
+ const c=D.teams[ed.t].roster[ed.i]||(ed.i=0,D.teams[ed.t].roster[0]),gk=c.pos==='GK';
+ const num=(k,lab,min,max)=>`<label class="f">${lab}<input type="number" min="${min}" max="${max}" data-c="${k}" value="${c[k]}"></label>`;
  $('#cardForm').innerHTML=`<label class="f wide">Nombre en la carta<input type="text" maxlength="20" data-c="name" value="${esc(c.name)}"></label>
- <label class="f wide">Posición${roleSel}</label>${stats}
- <label class="f">Color de la franja<input type="color" data-c="c1" value="${c.c1}"></label>
- <label class="f">Color de la banda<input type="color" data-c="c2" value="${c.c2}"></label>
- <label class="f">Escudo del club (imagen)<input type="file" accept="image/*" data-file="crest"></label>
- <label class="f">Escudo<button class="btn ghost sm" data-clear="crest" type="button">Usar escudo de colores</button></label>
+ <label class="f">Posición<select data-c="pos">${POSLIST.map(p=>`<option ${p===c.pos?'selected':''}>${p}</option>`).join('')}</select></label>
+ ${num('val','Valoración (VAL)',0,99)}
+ ${gk?num('sav','Atajada (ATA)',3,12)+'<span></span>':num('reg','REG (regate)',2,12)+num('ata','TIR (tiro)',2,12)+num('def','DEF (defensa)',2,12)+'<span></span>'}
+ <label class="f">Club (sigla en el escudo)<input type="text" maxlength="4" data-c="club" value="${esc(c.club||'')}"></label>
  <label class="f">Bandera<select data-c="flag"><option value="">Sin bandera</option>${Object.keys(FN).map(x=>`<option value="${x}" ${c.flag===x?'selected':''}>${FN[x]}</option>`).join('')}${c.flag&&c.flag.startsWith('data:')?'<option value="'+esc(c.flag)+'" selected>Imagen propia</option>':''}</select></label>
- <label class="f">Bandera (imagen)<input type="file" accept="image/*" data-file="flag"></label>`;
+ <label class="f">Escudo (imagen)<input type="file" accept="image/*" data-file="crest"></label>
+ <label class="f">Bandera (imagen)<input type="file" accept="image/*" data-file="flag"></label>
+ <button class="btn ghost sm wide" data-clear="crest" type="button">Volver al escudo con sigla</button>`;
  renderEdPv();
 }
-const renderEdPv=()=>{$('#edPv').innerHTML=cardHTML(D.teams[ed.t].cards[ed.i])};
+const renderEdPv=()=>{const c=D.teams[ed.t].roster[ed.i];if(c)$('#edPv').innerHTML=cardHTML(c)};
 function shrink(file,max){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.width*s));cv.height=Math.max(1,Math.round(im.height*s));cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL('image/png'))};im.onerror=()=>res('');im.src=r.result};r.onerror=()=>res('');r.readAsDataURL(file)})}
-function refreshAll(){save();renderBoard();syncTeamForms();renderChips()}
+function afterTeamChange(t){syncCards(D.teams[t]);save();renderBoard();renderLineups();renderChips();refreshStart()}
+function refreshAll(){D.teams.forEach(syncCards);save();renderBoard();syncTeamForms();renderLineups();renderChips();refreshStart()}
+function renderSearch(){
+ const q=norm($('#pSearch').value.trim()),box=$('#pRes');
+ if(q.length<2){box.innerHTML='';return}
+ const hits=[];
+ for(let i=0;i<PLAYERS.length&&hits.length<8;i++){const p=PLAYERS[i];if(norm(p[0]+' '+p[7]+' '+p[1]).includes(q))hits.push(i)}
+ box.innerHTML=hits.length?hits.map(i=>{const p=PLAYERS[i];return `<button class="chip tier-${tierOf(p[6])}" data-pick="${i}" type="button">${esc(p[0])} · ${p[1]} · ${p[6]} · ${p[7]}</button>`}).join(''):'<span class="hint">No hay jugadores con ese nombre.</span>';
+}
 function wireEditor(){
  document.addEventListener('input',e=>{
   const x=e.target;
+  if(x.id==='pSearch'){renderSearch();return}
   if(x.id==='e-comp'){D.comp=x.value;save();renderBoard();return}
   if(x.id==='e-purple'){D.purple=x.value;save();renderBoard();return}
-  if(x.dataset.tm!==undefined){const t=+x.dataset.tm,k=x.dataset.k;D.teams[t][k]=k==='code'?x.value.toUpperCase():x.value;save();renderBoard();$$('[data-et]').forEach(b=>{b.textContent=D.teams[+b.dataset.et].name});return}
-  if(x.dataset.c){const c=D.teams[ed.t].cards[ed.i],k=x.dataset.c;
-   if(k==='sav')c.sav=clamp(x.value,3,12);else if(k==='ata'||k==='reg'||k==='def')c[k]=clamp(x.value,2,12);
-   else c[k]=k==='name'?x.value.toUpperCase():x.value;
-   save();renderBoard();renderEdPv();if(k==='name')renderChips()}
+  if(x.dataset.tm!==undefined){const t=+x.dataset.tm,k=x.dataset.k;D.teams[t][k]=k==='code'?x.value.toUpperCase():x.value;save();renderBoard();renderLineups();$$('[data-et]').forEach(b=>{b.textContent=D.teams[+b.dataset.et].name});return}
+  if(x.dataset.c){
+   const T=D.teams[ed.t],c=T.roster[ed.i],k=x.dataset.c;
+   if(k==='sav')c.sav=clamp(x.value,3,12);
+   else if(k==='ata'||k==='reg'||k==='def')c[k]=clamp(x.value,2,12);
+   else if(k==='val')c.val=clamp(x.value,0,99);
+   else if(k==='name'||k==='club')c[k]=x.value.toUpperCase();
+   else c[k]=x.value;
+   if(k==='pos'){const g=c.pos==='GK';if(g){c.reg=c.ata=c.def=0;c.sav=c.sav||8}else{c.sav=0;c.reg=c.reg||8;c.ata=c.ata||8;c.def=c.def||9}T.roles=autoRoles(T.roster);syncCards(T);save();renderBoard();renderLineups();renderChips();renderCardForm();refreshStart();return}
+   syncCards(T);save();renderBoard();renderEdPv();if(k==='name'||k==='val'){renderChips();renderLineups()}
+  }
  });
  document.addEventListener('change',async e=>{
   const x=e.target;
   if(x.dataset.file){const f=x.files&&x.files[0];if(!f)return;const d=await shrink(f,x.dataset.file==='crest'?160:200);if(!d)return;
-   D.teams[ed.t].cards[ed.i][x.dataset.file]=d;save();renderBoard();renderCardForm()}
+   D.teams[ed.t].roster[ed.i][x.dataset.file]=d;syncCards(D.teams[ed.t]);save();renderBoard();renderCardForm()}
   else if(x.dataset.c==='flag'){renderCardForm()}
+  else if(x.dataset.role){const [t,i]=x.dataset.role.split(':').map(Number);D.teams[t].roles[i]=x.value;afterTeamChange(t)}
+  else if(x.id==='teamSelA'||x.id==='teamSelB'){selectTeam(x.id==='teamSelA'?0:1,x.value)}
  });
  document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.et!==undefined){ed.t=+b.dataset.et;ed.i=0;syncTeamForms();renderChips();renderCardForm()}
   else if(b.dataset.ec!==undefined){ed.i=+b.dataset.ec;renderChips();renderCardForm()}
-  else if(b.dataset.clear){D.teams[ed.t].cards[ed.i][b.dataset.clear]='';save();renderBoard();renderCardForm()}
+  else if(b.dataset.clear){D.teams[ed.t].roster[ed.i][b.dataset.clear]='';save();renderBoard();renderCardForm()}
+  else if(b.dataset.pick!==undefined){
+   const T=D.teams[ed.t];T.roster[ed.i]=mkCard(PLAYERS[+b.dataset.pick]);T.roles=autoRoles(T.roster);syncCards(T);
+   $('#pSearch').value='';$('#pRes').innerHTML='';save();renderBoard();renderLineups();renderChips();renderCardForm();refreshStart();
+  }
  });
  const msg=(m)=>{$('#ioMsg').textContent=m;setTimeout(()=>{$('#ioMsg').textContent=''},4000)};
- $('#expBtn').onclick=()=>{$('#io').value=JSON.stringify(D);msg('Listo para copiar.')};
- $('#cpBtn').onclick=async()=>{if(!$('#io').value)$('#io').value=JSON.stringify(D);try{await navigator.clipboard.writeText($('#io').value);msg('Copiado.')}catch(e){$('#io').select();msg('Seleccioné el texto, copialo con Ctrl+C.')}};
+ $('#expBtn').onclick=()=>{$('#io').value=JSON.stringify(D,(k,v)=>k==='cards'?undefined:v);msg('Listo para copiar.')};
+ $('#cpBtn').onclick=async()=>{if(!$('#io').value)$('#io').value=JSON.stringify(D,(k,v)=>k==='cards'?undefined:v);try{await navigator.clipboard.writeText($('#io').value);msg('Copiado.')}catch(e){$('#io').select();msg('Seleccioné el texto, copialo con Ctrl+C.')}};
  $('#impBtn').onclick=()=>{try{const s=JSON.parse($('#io').value);if(!valid(s))throw 0;D=s;ed.t=0;ed.i=0;refreshAll();renderCardForm();msg('Importado.')}catch(e){msg('El texto no es válido.')}};
- let armed=false;
- $('#rstBtn').onclick=()=>{const b=$('#rstBtn');if(!armed){armed=true;b.textContent='Tocá de nuevo para confirmar';setTimeout(()=>{armed=false;b.textContent='Restaurar ejemplo'},3000);return}
-  armed=false;b.textContent='Restaurar ejemplo';D=defaults();ed.t=0;ed.i=0;refreshAll();renderCardForm();msg('Se restauró el ejemplo.')};
+ let armedR=false;
+ $('#rstBtn').onclick=()=>{const b=$('#rstBtn');if(!armedR){armedR=true;b.textContent='Tocá de nuevo para confirmar';setTimeout(()=>{armedR=false;b.textContent='Restaurar equipos'},3000);return}
+  armedR=false;b.textContent='Restaurar equipos';D=defaults();ed.t=0;ed.i=0;refreshAll();renderCardForm();msg('Se restauraron los equipos.')};
 }
-/* ---- continúa en el motor de juego ---- */
 
 /* ---------- dados, relato ---------- */
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -618,13 +709,20 @@ async function matchLoop(my){
  }catch(e){if(e!=='abort')throw e}
 }
 
+const stripTeam=t=>JSON.parse(JSON.stringify(t,(k,v)=>k==='cards'?undefined:v));
+function refreshStart(){
+ const ok=D.teams.every(lineupOK);
+ $('#startBtn').disabled=!ok||(NET.role==='host'&&!NET.joined&&G.phase==='setup');
+ $('#lineWarn').hidden=ok;
+}
 async function startMatch(){
+ if(!D.teams.every(lineupOK)){refreshStart();return}
  if(NET.role==='host'){
   if(!NET.joined){netMsg('Todavía no se conectó tu rival.');return}
   G.mode=['H','R'];
   try{await publishDecks()}catch(e){netMsg('No pude subir los equipos a la sala.');return}
  }else G.mode=[$('#modeA').value,$('#modeB').value];
- G.phase='play';$('#setup').hidden=true;$('#inGame').hidden=false;$('#resetBtn').textContent='Reiniciar';
+ G.phase='play';$('#teamSelA').disabled=$('#teamSelB').disabled=true;$('#setup').hidden=true;$('#inGame').hidden=false;$('#resetBtn').textContent='Reiniciar';
  G.log=[];renderLog();
  say(`Arranca el partido: ${D.teams[0].name} contra ${D.teams[1].name}.`,'sys');
  matchLoop(G.id);
@@ -633,7 +731,7 @@ function resetMatch(){
  rollRes=pickRes=nextRes=null;armed=null;AW=null;ROLLING=false;
  G=fresh();
  if(NET.role==='host')G.mode=['H','R'];
- $('#rollBtn').hidden=true;$('#nextBtn').hidden=true;$('#setup').hidden=false;$('#inGame').hidden=true;
+ $('#teamSelA').disabled=$('#teamSelB').disabled=false;$('#rollBtn').hidden=true;$('#nextBtn').hidden=true;$('#setup').hidden=false;$('#inGame').hidden=true;
  $('#modeA').value=G.mode[0];$('#modeB').value=G.mode[1];
  showDice(0,0);setStatus(NET.role==='host'?`Sala ${NET.code}. Cuando tu rival esté conectado, empezá el partido.`:'Elegí cómo juega cada equipo y empezá el partido.','');$('#log').innerHTML='';renderBoard();updateNetUI();
 }
@@ -676,7 +774,7 @@ function flush(){
  lastJSON=j;
  try{NET.conn.send({k:'state',s:o})}catch(e){lastJSON=''}
 }
-const deckObj=t=>({team:D.teams[t],comp:D.comp,purple:D.purple});
+const deckObj=t=>({team:stripTeam(D.teams[t]),comp:D.comp,purple:D.purple});
 function sendDecks(){if(NET.conn&&NET.conn.open)for(const i of [0,1])NET.conn.send({k:'deck',i,d:deckObj(i)})}
 async function publishDecks(){sendDecks()}
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -687,10 +785,10 @@ function updateNetUI(){
  $('#roomCode').hidden=!host;$('#roomCode').textContent=host?NET.code:'';
  if(host){
   $('#modeA').value='H';$('#modeB').value='R';$('#modeA').disabled=true;$('#modeB').disabled=true;
-  $('#startBtn').disabled=!NET.joined&&G.phase==='setup';
   netMsg(NET.joined?'Tu rival está conectado.':'Pasale este código a tu rival. Tiene que abrir este mismo link y tocar Unirme.');
  }
  if(guest){$('#setup').hidden=true;$('#inGame').hidden=true;$('[data-tab="edit"]').hidden=true}
+ refreshStart();
 }
 function genCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ';let c='';for(let i=0;i<4;i++)c+=A[Math.floor(Math.random()*A.length)];return c}
 function createRoom(){
@@ -764,7 +862,7 @@ function joinRoom(){
   conn.on('data',m=>{
    if(!m)return;
    if(m.k==='state')applyState(m.s);
-   else if(m.k==='deck'){const d=m.d;D.teams[m.i]=d.team;D.comp=d.comp;D.purple=d.purple;renderBoard();$('#mA').textContent=D.teams[0].name;$('#mB').textContent=D.teams[1].name}
+   else if(m.k==='deck'){const d=m.d;D.teams[m.i]=d.team;syncCards(D.teams[m.i]);D.comp=d.comp;D.purple=d.purple;renderBoard()}
   });
   conn.on('close',()=>{netMsg('Se cortó la conexión con el anfitrión. Tocá Salir de la sala y volvé a entrar con el código.');$('#leaveRoom').hidden=false});
  });
@@ -792,8 +890,8 @@ function initNet(){
 })();
 
 /* ---------- arranque ---------- */
-buildBoard();buildTeamForms();syncTeamForms();renderChips();renderCardForm();wireEditor();
-showDice(0,0);renderBoard();showPv(0,2);
+buildBoard();buildTeamForms();syncTeamForms();renderChips();renderCardForm();renderLineups();wireEditor();
+showDice(0,0);renderBoard();showPv(0,2);refreshStart();
 $('#startBtn').onclick=startMatch;
 $('#resetBtn').onclick=resetMatch;
 $('#rollBtn').onclick=()=>{if(NET.role==='guest'){$('#rollBtn').hidden=true;sendInput({type:'roll'});return}if(rollRes){const r=rollRes;rollRes=null;r()}};
