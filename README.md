@@ -1,0 +1,1 @@
+antes previo al mundial jugabamos a un especie de juego de mesa virtual que lo haciamos en pixlr y por discord. el avance de la tecnologia muestra como se nos simplifico todo ahora jugandolo incluso online.
